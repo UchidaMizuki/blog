@@ -7,7 +7,7 @@ project:
 
 website:
   title: "UchidaMizuki"
-  site-url: "https://uchidamizuki.quarto.pub/blog"
+  site-url: "https://uchidamizuki.com/blog"
   favicon: logo.png
   navbar:
     right:

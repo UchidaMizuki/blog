@@ -2,7 +2,8 @@
 
 A bilingual (Japanese main / English secondary) Quarto blog built with
 [babelquarto](https://github.com/ropensci-review-tools/babelquarto), published
-to Quarto Pub at https://uchidamizuki.quarto.pub/blog.
+via GitHub Pages at https://uchidamizuki.com/blog (migrating away from Quarto
+Pub; see "Deployment" below).
 
 ## Writing a new post
 
@@ -13,12 +14,11 @@ to Quarto Pub at https://uchidamizuki.quarto.pub/blog.
 
 ## Rendering and publishing
 
-All rendering happens **locally**, not in CI. CI (`.github/workflows/publish.yml`)
-only runs `quarto publish quarto-pub --no-render` against the already-committed
-`docs/` folder. This is deliberate: CI previously re-ran
-`babelquarto::render_website()` on a fresh Linux checkout, which required every
-R/Python/Julia package this blog has ever used to be reinstalled there, and hit
-environment-parity failures that were hard to reproduce and fix on Linux.
+All rendering happens **locally**, not in CI. This is deliberate: CI
+previously re-ran `babelquarto::render_website()` on a fresh Linux checkout,
+which required every R/Python/Julia package this blog has ever used to be
+reinstalled there, and hit environment-parity failures that were hard to
+reproduce and fix on Linux.
 
 To publish changes:
 
@@ -28,6 +28,26 @@ babelquarto::render_website()
 
 then commit `docs/`, `_freeze/`, and the edited `posts/` files together, and
 push to `main`.
+
+### Deployment (migrating from Quarto Pub to GitHub Pages)
+
+GitHub Pages is configured to build from `main` / `docs/` (repo Settings →
+Pages), so pushing `docs/` to `main` is what actually publishes the site — no
+CI step required for that part. This repo intentionally has **no `CNAME`
+file** of its own: the custom domain lives on the separate
+`UchidaMizuki/uchidamizuki.github.io` user-site repo (`CNAME` =
+`uchidamizuki.com`), and GitHub Pages automatically extends a user site's
+custom domain to project sites that don't configure their own — so this repo
+ends up served at `https://uchidamizuki.com/blog` for free. Adding a `CNAME`
+file here would break that inheritance by giving `blog` its own independent
+domain instead.
+
+`.github/workflows/publish.yml` still runs `quarto publish quarto-pub
+--no-render` on every push to `main`, publishing the same pre-rendered
+`docs/` to the old Quarto Pub site (https://uchidamizuki.quarto.pub/blog) in
+parallel. This is intentionally kept running until the `uchidamizuki.com`
+DNS/HTTPS cutover on GitHub Pages is confirmed working — once that's
+verified, remove the workflow step (and the `QUARTO_PUB_AUTH_TOKEN` secret).
 
 ## Known gotchas
 
