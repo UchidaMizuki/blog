@@ -1,1 +1,1 @@
-Sitemap: https://uchidamizuki.quarto.pub/blog/en/sitemap.xml
+Sitemap: https://uchidamizuki.com/blog/en/sitemap.xml

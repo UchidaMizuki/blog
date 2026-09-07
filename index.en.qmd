@@ -1,5 +1,5 @@
 ---
-title: "UchidaMizuki"
+title: "UchidaMizuki's Blog"
 listing:
   contents: posts
   sort: "date desc"
