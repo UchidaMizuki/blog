@@ -1,7 +1,8 @@
 ---
 title: "Rのdmパッケージでデータ前処理の質を高めよう"
+description: "dm パッケージでデータフレーム同士のキーと関係を定義し、結合のミスを防いでデータ前処理の質を高める方法を紹介します。"
 lang: ja
-categories: [dm, R]
+categories: [Data Wrangling, R]
 date: "2024-01-28"
 format:
   html:

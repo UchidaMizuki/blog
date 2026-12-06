@@ -1,12 +1,13 @@
 ---
 title: "Solving Utility Maximisation Problems with Julia's JuMP (A Simple Example)"
+description: "Solve a Cobb-Douglas utility maximisation problem with Julia's JuMP and check it against the analytical solution."
 engine: julia
 lang: en
-categories: [JuMP, Julia]
+categories: [Economics, Julia]
 date: "2025-02-17"
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html).
 
 In this article, I use Julia's mathematical optimization library JuMP to solve a utility maximization problem based on the Cobb-Douglas utility function, which is commonly used in economics.
 

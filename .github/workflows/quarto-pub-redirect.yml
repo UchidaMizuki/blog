@@ -1,0 +1,34 @@
+# One-off: replace the retired Quarto Pub copy of the blog
+# (https://uchidamizuki.quarto.pub/blog) with pages that redirect to
+# https://uchidamizuki.com/blog, so old links and search results land on the
+# real site and search engines drop the duplicate.
+#
+# Run it manually from the Actions tab once. Afterwards the
+# QUARTO_PUB_AUTH_TOKEN secret is no longer needed and can be deleted.
+
+name: Redirect Quarto Pub to uchidamizuki.com
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Build redirect pages
+        run: python scripts/quarto-pub-redirect.py redirect-site
+
+      - name: Publish to Quarto Pub
+        working-directory: redirect-site
+        run: quarto publish quarto-pub --no-render --no-prompt --no-browser --token "${{ secrets.QUARTO_PUB_AUTH_TOKEN }}"

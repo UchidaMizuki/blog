@@ -1,7 +1,8 @@
 ---
 title: "Scraping dynamic sites with rvest (without Selenium)"
+description: "Scrape dynamic, JavaScript-driven websites with rvest's read_html_live(), without setting up Selenium."
 lang: en
-categories: [rvest, R]
+categories: [Data Wrangling, R]
 date: "2024-02-15"
 format:
   html:
@@ -9,7 +10,7 @@ format:
 image: scraping-dynamic-sites-with-rvest/html-view.png
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/02/scraping-dynamic-sites-with-rvest.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2024/02/scraping-dynamic-sites-with-rvest.html).
 
 ## Web scraping for dynamic sites in R
 

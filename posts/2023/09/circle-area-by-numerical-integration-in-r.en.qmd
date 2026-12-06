@@ -1,11 +1,12 @@
 ---
 title: "Calculating the Area of a Circle Using Numerical Integration in R"
+description: "Compute the area of a circle by numerically integrating a semicircle with stats::integrate() in R."
 lang: en
-categories: [R, Numerical Integration]
+categories: ["Statistics & Math", R]
 date: "2023-09-10"
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2023/09/circle-area-by-numerical-integration-in-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2023/09/circle-area-by-numerical-integration-in-r.html).
 
 ## Introduction
 

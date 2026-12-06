@@ -1,7 +1,8 @@
 ---
 title: "割合データ（割り算値）から観測ノイズを除去する"
+description: "罹患率や合格率のような割合データで、分母が小さいときに生じるばらつき（少数問題）をベイズ推定で取り除く方法を説明します。"
 lang: ja
-categories: [Statistics, R, Bayes]
+categories: ["Statistics & Math", R]
 date: "2025-04-13"
 format:
   html:

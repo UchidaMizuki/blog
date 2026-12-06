@@ -1,7 +1,8 @@
 ---
 title: "LiNGAMによる因果探索では関数形に注意しよう"
+description: "シミュレーションデータで LiNGAM を試し、変数間の関係が非線形だと因果の向きを誤推定しうることを示します。"
 lang: ja
-categories: [R, Python, Causal Inference, LiNGAM]
+categories: ["Statistics & Math", R, Python]
 date: 2024-03-10
 format:
   html:

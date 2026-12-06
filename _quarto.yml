@@ -10,6 +10,9 @@ website:
   site-url: "https://uchidamizuki.com/blog"
   description: "R によるデータ分析・統計のノート。日本の公的統計や地域データの扱いが中心です。"
   favicon: logo.png
+  image: /logo.png
+  open-graph: true
+  twitter-card: true
   navbar:
     right:
       - icon: house
@@ -17,22 +20,41 @@ website:
         aria-label: uchidamizuki.com
       - icon: mastodon
         href: https://social.vivaldi.net/@UchidaMizuki
+        aria-label: Mastodon
       - icon: github
         href: https://github.com/UchidaMizuki
+        aria-label: GitHub
       - text: SoundCloud
         href: https://soundcloud.com/UchidaMizuki
+      - icon: rss
+        href: index.xml
+        aria-label: RSS
   google-analytics: "G-3NGKDDYEYX"
 
 format:
   html:
-    theme: simplex
+    theme:
+      - simplex
+      - theme.scss
     css: styles.css
+    toc: true
+    canonical-url: true
+    filters:
+      - old-domain-links.lua
+    include-in-header:
+      text: |
+        <link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
 
 editor: visual
 
 comments:
-  giscus: 
+  giscus:
     repo: UchidaMizuki/blog
+    # Pinned so rendering doesn't need to look these up on giscus.app.
+    repo-id: R_kgDOHbRYbQ
+    category: General
+    category-id: DIC_kwDOHbRYbc4CPiS7
+    mapping: title
 
 execute:
   freeze: auto

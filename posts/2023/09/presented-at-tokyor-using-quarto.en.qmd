@@ -1,11 +1,12 @@
 ---
 title: "Presented at TokyoR Using Quarto"
+description: "Slides from my Tokyo.R lightning talk on the jpstat package, and notes on building and publishing them with Quarto."
 lang: en
-categories: [e-Stat, LT, Tokyo.R, R]
+categories: [Talks, Official Statistics, R]
 date: "2023-09-03"
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2023/09/presented-at-tokyor-using-quarto.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2023/09/presented-at-tokyor-using-quarto.html).
 
 ## Talk Overview
 

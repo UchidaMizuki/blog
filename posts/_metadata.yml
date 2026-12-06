@@ -6,3 +6,8 @@ freeze: true
 
 # Enable banner style title blocks
 title-block-banner: true
+
+# Author shown on every post, in the RSS feed and in Open Graph metadata
+author:
+  - name: Uchida Mizuki
+    url: https://uchidamizuki.com

@@ -1,7 +1,8 @@
 ---
 title: "Rの数値積分で円の面積を求める"
+description: "R の stats::integrate() で半円の関数を数値積分し、円の面積を求めてみます。"
 lang: ja
-categories: [R, Numerical Integration]
+categories: ["Statistics & Math", R]
 date: "2023-09-10"
 ---
 

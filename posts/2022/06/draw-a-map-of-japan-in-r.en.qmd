@@ -1,9 +1,10 @@
 ---
 title: "Drawing a map of Japan in R"
+description: "Several ways to draw choropleth maps of Japanese prefectures from official statistics with ggplot2 and sf."
 lang: en
 date: "2022-06-11"
 date-modified: "2024-04-27"
-categories: [ggplot2, sf, jpmap, R]
+categories: [Official Statistics, Visualization, R]
 fig-align: center
 out-width: 100%
 image: foreigner_ratio_2015.png
@@ -12,7 +13,7 @@ format:
     df-print: paged
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2022/06/draw-a-map-of-japan-in-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2022/06/draw-a-map-of-japan-in-r.html).
 
 In R, you can draw a map of Japan by prefecture using nothing more than packages like ggplot2. Here, I introduce a few ways to draw a map of Japan with ggplot2.
 

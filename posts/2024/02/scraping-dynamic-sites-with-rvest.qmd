@@ -1,7 +1,8 @@
 ---
 title: "rvestで動的サイトをスクレイピングする（Seleniumを使わずに）"
+description: "rvest 1.0.4 の read_html_live() を使って、Selenium なしで動的サイトをスクレイピングする方法を紹介します。"
 lang: ja
-categories: [rvest, R]
+categories: [Data Wrangling, R]
 date: "2024-02-15"
 format:
   html:

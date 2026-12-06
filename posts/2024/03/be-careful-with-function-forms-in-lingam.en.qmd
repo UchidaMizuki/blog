@@ -1,7 +1,8 @@
 ---
 title: "Be careful with function forms in causal discovery with LiNGAM"
+description: "A simulation showing that LiNGAM can get causal directions wrong when the true relationships are not linear."
 lang: en
-categories: [R, Python, Causal Inference, LiNGAM]
+categories: ["Statistics & Math", R, Python]
 date: 2024-03-10
 format:
   html:
@@ -10,7 +11,7 @@ format:
     df-print: paged
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html).
 
 ## Causal discovery with LiNGAM
 

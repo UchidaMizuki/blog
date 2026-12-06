@@ -1,12 +1,13 @@
 ---
 title: "Why is Bayes' theorem important? A PCR testing example"
+description: "Why Bayes' theorem matters, explained through the positive predictive value of PCR tests with formulas and worked numbers."
 lang: en
-categories: [Bayes, R, Statistics]
+categories: ["Statistics & Math", R]
 date: "2023-04-30"
 image: why-is-bayes-theorem-important/bayes-theorem.png
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2023/04/why-is-bayes-theorem-important.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important.html).
 
 ## What is Bayes' theorem?
 
