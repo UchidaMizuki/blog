@@ -1,13 +1,14 @@
 ---
 title: "Let's try using Parquet instead of CSV"
+description: "Why Parquet beats CSV for data analysis: smaller files, simpler reading, querying larger-than-memory data, and sharing data between R and Python."
 lang: en
 date: "2022-06-12"
-categories: [parquet, arrow, R, Python]
+categories: [Data Wrangling, R, Python]
 fig-align: center
 # image: https://www.apache.org/logos/res/parquet/parquet.png
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2022/06/use-parquet-instead-of-csv.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2022/06/use-parquet-instead-of-csv.html).
 
 In this article, I introduce **[Parquet](https://parquet.apache.org), a promising alternative to CSV that is also well-suited for big data analysis**.
 

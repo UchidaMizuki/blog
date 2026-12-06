@@ -1,8 +1,9 @@
 ---
 title: "CSVの代わりにParquetを使ってみよう"
+description: "データ容量・読み込みの手軽さ・大きなデータの集計・R と Python 間のやり取りの点で、CSV より Parquet が優れている理由を紹介します。"
 lang: ja
 date: "2022-06-12"
-categories: [parquet, arrow, R, Python]
+categories: [Data Wrangling, R, Python]
 fig-align: center
 # image: https://www.apache.org/logos/res/parquet/parquet.png
 ---

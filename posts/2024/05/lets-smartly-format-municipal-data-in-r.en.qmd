@@ -1,13 +1,14 @@
 ---
 title: "Let's Smartly Format Municipal Data in R (Municipal Mergers, Designated-City Data Aggregation, and More)"
+description: "Pitfalls of Japanese municipal data (duplicate names, mergers, designated cities) and how the jpcity package handles them."
 lang: en
-categories: [jpcity, R]
+categories: [Official Statistics, Data Wrangling, R]
 date: 2024-05-25
 format: html
 image: https://raw.githubusercontent.com/UchidaMizuki/jpcity/main/man/figures/logo.png?raw=true
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html).
 
 This article first explains points to watch out for when analyzing municipal data, and then introduces how to smartly format municipal data in R using the jpcity package.
 

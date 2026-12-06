@@ -1,14 +1,15 @@
 ---
 title: "Visualizing Municipal Mergers in Japan with R's ggraph"
+description: "Visualise the network of Japanese municipal mergers since 1970, by prefecture, with ggraph and the jpcity package."
 lang: en
-categories: [jpcity, R, ggraph]
+categories: [Official Statistics, Visualization, R]
 date: 2024-05-26
 format: html
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html).
 
-Yesterday, I introduced the jpcity package in [this article](https://uchidamizuki.quarto.pub/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html). Internally, the jpcity package builds a network of Japan's past municipal mergers (formally called *haichi bungō*, i.e., the establishment, abolition, and merger of municipalities) in order to map municipality codes across different points in time.
+Yesterday, I introduced the jpcity package in [this article](https://uchidamizuki.com/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html). Internally, the jpcity package builds a network of Japan's past municipal mergers (formally called *haichi bungō*, i.e., the establishment, abolition, and merger of municipalities) in order to map municipality codes across different points in time.
 
 In this article, I'll visualize the municipal merger network used internally by the jpcity package, following these guidelines:
 
@@ -18,7 +19,7 @@ In this article, I'll visualize the municipal merger network used internally by 
 
 ### References
 
--   [Let's Smartly Format Municipal Data in R (aggregating municipal mergers, designated cities, etc.)](https://uchidamizuki.quarto.pub/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html)
+-   [Let's Smartly Format Municipal Data in R (aggregating municipal mergers, designated cities, etc.)](https://uchidamizuki.com/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html)
 
 ### Visualization results of municipal mergers by prefecture
 

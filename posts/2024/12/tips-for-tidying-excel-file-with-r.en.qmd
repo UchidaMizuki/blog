@@ -1,7 +1,8 @@
 ---
 title: "Tips for Tidying Excel Files with R"
+description: "Tips for turning human-oriented Excel sheets into tidy data in R with readxl, tidyxl and unpivotr."
 lang: en
-categories: [R, Excel, Tidy Data, Data Wrangling]
+categories: [Data Wrangling, R]
 date: 2024-12-23
 last-modified: 2025-06-01
 format:
@@ -9,7 +10,7 @@ format:
     df-print: paged
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html).
 
 This article is the 23rd-day entry for [R Advent Calendar 2024](https://qiita.com/advent-calendar/2024/rlang).
 

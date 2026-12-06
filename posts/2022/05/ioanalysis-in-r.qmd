@@ -1,8 +1,9 @@
 ---
 title: "Rで産業連関分析"
+description: "産業連関表を R に読み込み、dibble と econio パッケージで投入係数・レオンチェフ逆行列・経済波及効果を計算する手順を紹介します。"
 lang: ja
 date: "2022-05-31"
-categories: [ioanalysis, dibble, econio, R]
+categories: [Economics, R]
 image: skyline_chart.png
 ---
 

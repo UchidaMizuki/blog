@@ -1,12 +1,13 @@
 ---
 title: "Input-Output Analysis in R"
+description: "Load an input-output table into R and compute input coefficients, the Leontief inverse and economic ripple effects with the dibble and econio packages."
 lang: en
 date: "2022-05-31"
-categories: [ioanalysis, dibble, econio, R]
+categories: [Economics, R]
 image: skyline_chart.png
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2022/05/ioanalysis-in-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2022/05/ioanalysis-in-r.html).
 
 Input-output analysis is a widely used analytical method for calculating economic ripple effects. In Japan, statistical data called input-output tables are compiled and published roughly once every five years by the national government and prefectures, and these tables serve as the basic data for input-output analysis.
 

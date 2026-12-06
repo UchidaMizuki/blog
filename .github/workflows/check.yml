@@ -1,0 +1,28 @@
+# The site is rendered locally and GitHub Pages serves docs/ from main (see
+# AGENTS.md), so CI doesn't build or publish anything. It only checks that what
+# was committed is complete: every post has a rendered page, a freeze cache if
+# it runs code, and a description.
+
+name: Check site
+
+on:
+  push:
+    branches: main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check rendered pages, freeze caches and descriptions
+        run: python scripts/check-site.py

@@ -1,13 +1,14 @@
 ---
 title: "Create an animation of a population pyramid in R"
+description: "Fetch long-run census data with jpstat and animate Japan's population pyramid with ggplot2 and gganimate."
 lang: en
 date: "2023-01-01"
-categories: [ggplot2, gganimate, e-Stat, jpstat, R]
+categories: [Official Statistics, Visualization, R]
 out-width: 100%
 image: poppyramid.gif
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html).
 
 ## About this article
 

@@ -1,14 +1,15 @@
 ---
 title: "Deriving the marginal distribution of a normal distribution whose mean follows a normal distribution"
+description: "Derive the marginal distribution of a normal variable whose mean itself follows a normal distribution."
 lang: en
-categories: [Statistics, Bayes]
+categories: ["Statistics & Math"]
 date: 2024-03-23
 format:
   html:
     df-print: paged
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html).
 
 Suppose there is a random variable $Y$ that follows a normal distribution with mean $\theta$ and variance $\tau^2$, and that $\theta$ itself follows a normal distribution with mean $\mu$ and variance $\sigma^2$.
 

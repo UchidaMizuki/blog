@@ -1,14 +1,15 @@
 ---
 title: "Removing observation noise from proportion data"
+description: "Remove the extra noise in proportions with small denominators (the small number problem) using Bayesian shrinkage in R."
 lang: en
-categories: [Statistics, R, Bayes]
+categories: ["Statistics & Math", R]
 date: "2025-04-13"
 format:
   html:
     df-print: paged
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2025/04/removal-of-observation-noise-from-proportion.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2025/04/removal-of-observation-noise-from-proportion.html).
 
 This article explains how to deal with the small number problem that often arises when working with proportion data (values obtained by division), such as the following.
 
