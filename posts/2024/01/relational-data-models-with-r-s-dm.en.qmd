@@ -1,7 +1,8 @@
 ---
 title: "Improve the quality of data preprocessing with R's dm package"
+description: "Define keys and relationships between data frames with the dm package to catch join mistakes and make preprocessing more reliable."
 lang: en
-categories: [dm, R]
+categories: [Data Wrangling, R]
 date: "2024-01-28"
 format:
   html:
@@ -11,7 +12,7 @@ format:
 image: relational-data-models-with-r-s-dm/mermaid-figure-2.png
 ---
 
-Note: This article is a machine-translated translation of [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2024/01/relational-data-models-with-r-s-dm.html) with simple modifications.
+Note: This article is a machine-translated translation of [my Japanese article](https://uchidamizuki.com/blog/posts/2024/01/relational-data-models-with-r-s-dm.html) with simple modifications.
 
 ## How do we reduce errors in data preprocessing?
 

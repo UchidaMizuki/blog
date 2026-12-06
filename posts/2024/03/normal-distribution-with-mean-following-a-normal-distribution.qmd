@@ -1,7 +1,8 @@
 ---
 title: "平均が正規分布に従う正規分布の周辺分布を求める"
+description: "平均が正規分布に従う正規分布について、周辺分布がやはり正規分布になることを式変形で導きます。"
 lang: ja
-categories: [Statistics, Bayes]
+categories: ["Statistics & Math"]
 date: 2024-03-23
 format:
   html:

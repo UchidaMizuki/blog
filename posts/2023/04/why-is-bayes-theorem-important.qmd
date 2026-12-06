@@ -1,7 +1,8 @@
 ---
 title: "なぜベイズの定理が重要なのかーPCR検査を例にー"
+description: "PCR 検査の陽性的中率を例に、ベイズの定理がなぜ重要なのかを数式と具体的な数値で説明します。"
 lang: ja
-categories: [Bayes, R, Statistics]
+categories: ["Statistics & Math", R]
 date: "2023-04-30"
 image: why-is-bayes-theorem-important/bayes-theorem.png
 ---

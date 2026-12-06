@@ -1,11 +1,12 @@
 ---
 title: "Rの`adverbial::step_by_step()`でデータ処理を導く"
+description: "adverbial パッケージの step_by_step() で、データ処理の手順を定義し、利用者を順番に導くワークフローを作る方法を紹介します。"
 lang: ja
-categories: [adverbial, R]
+categories: [Data Wrangling, R]
 date: 2025-05-25
 ---
 
-Note: この記事は[英語で書いた記事](https://uchidamizuki.quarto.pub/blog/en/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html)の日本語訳です．
+Note: この記事は[英語で書いた記事](https://uchidamizuki.com/blog/en/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html)の日本語訳です．
 
 データ処理の知見を効率的に共有するには，適切な関数を実装することが欠かせません．しかし，使いやすさとカスタマイズ性のバランスを取るのは容易ではありません．
 

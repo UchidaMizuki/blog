@@ -1,8 +1,9 @@
 ---
 title: "Rで人口ピラミッドのアニメーションを作る"
+description: "国勢調査の時系列データを jpstat で取得し、ggplot2 と gganimate で人口ピラミッドの推移をアニメーションにします。"
 lang: ja
 date: "2023-01-01"
-categories: [ggplot2, gganimate, e-Stat, jpstat, R]
+categories: [Official Statistics, Visualization, R]
 out-width: 100%
 image: poppyramid.gif
 ---

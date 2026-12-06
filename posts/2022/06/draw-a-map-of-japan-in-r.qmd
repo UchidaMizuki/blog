@@ -1,9 +1,10 @@
 ---
 title: "Rで日本地図を描いてみよう"
+description: "ggplot2 と sf を使って、都道府県別の統計データを日本地図に塗り分けるいくつかの方法を紹介します。"
 lang: ja
 date: "2022-06-11"
 date-modified: "2024-04-27"
-categories: [ggplot2, sf, jpmap, R]
+categories: [Official Statistics, Visualization, R]
 fig-align: center
 out-width: 100%
 image: foreigner_ratio_2015.png

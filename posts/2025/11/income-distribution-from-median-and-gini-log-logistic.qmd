@@ -1,7 +1,8 @@
 ---
 title: "対数ロジスティック分布を用いて所得の中央値とジニ係数から所得分布を再現する"
+description: "所得の中央値とジニ係数の2つだけから、対数ロジスティック分布で所得分布を再現する方法を OECD のデータで紹介します。"
 lang: ja
-categories: [Statistics, R]
+categories: ["Statistics & Math", Economics, R]
 date: 2025-11-26
 df-print: paged
 message: false

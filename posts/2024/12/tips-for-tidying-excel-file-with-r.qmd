@@ -1,7 +1,8 @@
 ---
 title: "RでExcelファイルを整形する際のTips"
+description: "人が見るために作られた Excel ファイルを、readxl や tidyxl・unpivotr を使って R で整然データに整形するコツを紹介します。"
 lang: ja
-categories: [R, Excel, Tidy Data, Data Wrangling]
+categories: [Data Wrangling, R]
 date: 2024-12-23
 last-modified: 2025-06-01
 format:

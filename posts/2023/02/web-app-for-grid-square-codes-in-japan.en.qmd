@@ -1,12 +1,13 @@
 ---
 title: "I built a web app for Japanese grid square codes (R Shiny & jpgrid)"
+description: "A Shiny web app, built on the jpgrid package, that generates and maps Japanese grid square (mesh) data."
 lang: en
 date: "2023-02-16"
-categories: [Shiny, jpgrid, R]
+categories: [Official Statistics, Visualization, R]
 image: images/grid_city.png
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html).
 
 ## About this app
 

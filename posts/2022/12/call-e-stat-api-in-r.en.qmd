@@ -1,13 +1,14 @@
 ---
 title: "Efficiently retrieve Japanese statistical data in R (with the e-Stat API and the jpstat package)"
+description: "Use the jpstat package to query the e-Stat API and retrieve Japanese government statistics efficiently from R."
 lang: en
 date: "2022-12-12"
-categories: [e-Stat, jpstat, R]
+categories: [Official Statistics, R]
 out-width: 100%
 image: https://github.com/UchidaMizuki/jpstat/blob/main/man/figures/logo.png?raw=true
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2022/12/call-e-stat-api-in-r.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2022/12/call-e-stat-api-in-r.html).
 
 ## About this article
 

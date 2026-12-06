@@ -1,14 +1,15 @@
 ---
 title: "Solving Utility Maximisation Problems with Julia JuMP (Using Constructors)"
+description: "Use Julia constructors and abstract types to solve utility maximisation for Cobb-Douglas, CES and other utility functions with one JuMP model."
 engine: julia
 lang: en
-categories: [JuMP, Julia]
+categories: [Economics, Julia]
 date: "2025-04-30"
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html).
 
-In [my previous article](https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html), I introduced how to solve utility maximisation problems using JuMP, Julia's mathematical optimisation library.
+In [my previous article](https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html), I introduced how to solve utility maximisation problems using JuMP, Julia's mathematical optimisation library.
 
 In that article, I introduced, as a simple example, how to solve a utility maximisation problem using the Cobb-Douglas utility function. However, economic models use a variety of utility functions besides the Cobb-Douglas type, such as the CES utility function. With the implementation approach used in the previous article, though, we would have needed to modify the optimisation problem's implementation every time we changed the utility function.
 
@@ -46,7 +47,7 @@ cobb_douglas = CobbDouglasUtility([0.3, 0.4, 0.3])
 cobb_douglas([2., 3., 5.])
 ```
 
-Next, as in [the previous article](https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html), we define the Marshallian demand function, `demand_marshallian()`.
+Next, as in [the previous article](https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html), we define the Marshallian demand function, `demand_marshallian()`.
 
 With `demand_marshallian()`, we can find the analytical solution to the utility maximisation problem for the Cobb-Douglas utility function.
 
@@ -70,7 +71,7 @@ quantities_analytical_cobb_douglas = demand_marshallian(
 
 ## Numerical Solution to the Utility Maximisation Problem
 
-By slightly modifying the code from [the previous article](https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html), we can solve the utility maximisation problem numerically.
+By slightly modifying the code from [the previous article](https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html), we can solve the utility maximisation problem numerically.
 
 In the previous article, we defined code specific to the Cobb-Douglas utility function. However, the function `demand_marshallian_numerical` below takes the abstract type `AbstractEconomicUtility` as its argument, allowing the same code to be used for a variety of utility functions.
 
@@ -170,7 +171,7 @@ quantities_analytical_ces
 
 ## Summary
 
-In this article, I showed that by extending the utility maximisation problem introduced in [my previous article](https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html) using Julia's constructors, we can use the same code for a variety of utility functions.
+In this article, I showed that by extending the utility maximisation problem introduced in [my previous article](https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html) using Julia's constructors, we can use the same code for a variety of utility functions.
 
 By taking advantage of this mechanism, whenever we implement a new utility function, we can automatically check the consistency between the analytical and numerical solutions to the optimisation problem, which is expected to make it easier to implement tests for utility functions[^1].
 

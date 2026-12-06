@@ -1,8 +1,9 @@
 ---
 title: "地域メッシュデータのためのWEBアプリをつくりました（R Shiny&jpgrid）"
+description: "R Shiny と jpgrid パッケージで作った、地域メッシュデータを生成・可視化する Web アプリを紹介します。"
 lang: ja
 date: "2023-02-16"
-categories: [Shiny, jpgrid, R]
+categories: [Official Statistics, Visualization, R]
 image: images/grid_city.png
 ---
 

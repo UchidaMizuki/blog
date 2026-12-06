@@ -1,14 +1,15 @@
 ---
 title: "Reconstructing an income distribution from the median and Gini coefficient using the log-logistic distribution"
+description: "Reconstruct income distributions from just the median and the Gini coefficient with the log-logistic distribution, using OECD data."
 lang: en
-categories: [Statistics, R]
+categories: ["Statistics & Math", Economics, R]
 date: 2025-11-26
 df-print: paged
 message: false
 warning: false
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html).
 
 In this article, I introduce a simple method for estimating an income distribution using only two representative statistics: the median income[^1] and the Gini coefficient[^2].
 

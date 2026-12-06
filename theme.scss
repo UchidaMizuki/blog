@@ -1,0 +1,51 @@
+/*-- scss:defaults --*/
+
+// Shared with the root site (UchidaMizuki/uchidamizuki.github.io theme.scss) so
+// both halves of uchidamizuki.com look like one site.
+
+// Readable, well-hinted sans that covers Japanese and Latin consistently.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap";
+$font-family-sans-serif: "Noto Sans JP", "Helvetica Neue", "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Arial, sans-serif;
+
+$line-height-base: 1.7;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Keep long tokens (DOIs, URLs, English titles) from forcing horizontal scroll
+// on narrow screens — a grid item won't shrink below its content's width unless
+// min-width is 0 and long words are allowed to break.
+#quarto-content main.content {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+// Language switcher: babelquarto renders it as a btn-primary, and the simplex
+// theme adds a gradient + border. Strip all of it so it reads as a plain navbar
+// item.
+.navbar .babelquarto-languages-button.btn,
+.navbar .babelquarto-languages-button.btn:hover,
+.navbar .babelquarto-languages-button.btn:focus,
+.navbar .babelquarto-languages-button.btn:active,
+.navbar .babelquarto-languages-button.btn.show {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0.4rem 0.5rem;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--bs-navbar-color, rgba(0, 0, 0, 0.55));
+}
+
+.navbar .babelquarto-languages-button.btn:hover,
+.navbar .babelquarto-languages-button.btn:focus,
+.navbar .babelquarto-languages-button.btn.show {
+  color: var(--bs-navbar-hover-color, rgba(0, 0, 0, 0.8));
+}

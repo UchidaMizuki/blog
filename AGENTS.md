@@ -2,8 +2,8 @@
 
 A bilingual (Japanese main / English secondary) Quarto blog built with
 [babelquarto](https://github.com/ropensci-review-tools/babelquarto), published
-via GitHub Pages at https://uchidamizuki.com/blog (migrating away from Quarto
-Pub; see "Deployment" below).
+via GitHub Pages at https://uchidamizuki.com/blog (the old Quarto Pub copy is
+retired; see "Deployment" below).
 
 ## Writing a new post
 
@@ -11,6 +11,15 @@ Pub; see "Deployment" below).
 - English translation: `posts/YYYY/MM/slug.en.qmd`
 - A post can exist in only one language; babelquarto simply omits it from the
   other language's listing.
+- Front matter: always give a one- or two-sentence `description:` (it is the
+  listing excerpt, the meta description and the Open Graph/Twitter card text;
+  CI fails without it). `author:` comes from `posts/_metadata.yml`.
+- `categories:` use a small fixed set, identical in both languages. Pick one or
+  more topics — `Statistics & Math`, `Official Statistics`, `Economics`,
+  `Data Wrangling`, `Visualization`, `Talks` — plus the language(s) used: `R`,
+  `Python`, `Julia`. Package names go in the title/body, not categories.
+- Link to other posts with `https://uchidamizuki.com/blog/...` (or a relative
+  path), never the old `uchidamizuki.quarto.pub` domain.
 
 ## Rendering and publishing
 
@@ -22,14 +31,32 @@ reproduce and fix on Linux.
 
 To publish changes:
 
-```r
-babelquarto::render_website()
+```sh
+Rscript build.R
 ```
 
-then commit `docs/`, `_freeze/`, and the edited `posts/` files together, and
-push to `main`.
+`build.R` runs `babelquarto::render_website()` and then
+`scripts/check-site.py` (the same check CI runs). Then commit `docs/`,
+`_freeze/`, and the edited `posts/` files together, and push to `main`.
 
-### Deployment (migrating from Quarto Pub to GitHub Pages)
+CI (`.github/workflows/check.yml`) never renders. It only checks that every
+post has a rendered page in `docs/`, a freeze cache if it runs code, and a
+`description:`.
+
+### Frozen posts and front matter vs. body
+
+Posts with code are rendered from `_freeze/`, which stores the executed
+**body**. Front matter (title, description, categories, image) is read from the
+`.qmd` source on every render, so editing it needs no re-execution. Editing the
+**body** of a post with code does nothing until that post is re-executed
+(`quarto::quarto_render()` on that file; see the freeze gotcha below).
+
+`old-domain-links.lua` rewrites any remaining `uchidamizuki.quarto.pub/blog`
+links in the output. The sources were already fixed, but the frozen bodies
+still contain the old links until each post is re-executed; once that has
+happened for every post the filter can be removed.
+
+### Deployment
 
 GitHub Pages is configured to build from `main` / `docs/` (repo Settings →
 Pages), so pushing `docs/` to `main` is what actually publishes the site — no
@@ -42,12 +69,12 @@ ends up served at `https://uchidamizuki.com/blog` for free. Adding a `CNAME`
 file here would break that inheritance by giving `blog` its own independent
 domain instead.
 
-`.github/workflows/publish.yml` still runs `quarto publish quarto-pub
---no-render` on every push to `main`, publishing the same pre-rendered
-`docs/` to the old Quarto Pub site (https://uchidamizuki.quarto.pub/blog) in
-parallel. This is intentionally kept running until the `uchidamizuki.com`
-DNS/HTTPS cutover on GitHub Pages is confirmed working — once that's
-verified, remove the workflow step (and the `QUARTO_PUB_AUTH_TOKEN` secret).
+The blog used to be published to Quarto Pub
+(https://uchidamizuki.quarto.pub/blog) as well. That stopped in 2026-12: the
+old site is replaced by redirect pages (each with `rel=canonical` and
+`noindex`) built by `scripts/quarto-pub-redirect.py` and published by the
+manual workflow `.github/workflows/quarto-pub-redirect.yml`. It only needs to
+run once; afterwards the `QUARTO_PUB_AUTH_TOKEN` secret can be deleted.
 
 ## Known gotchas
 

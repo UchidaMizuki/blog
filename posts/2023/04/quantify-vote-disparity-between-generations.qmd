@@ -1,8 +1,9 @@
 ---
 title: "世代間の「1票の格差」を定量化してみる"
+description: "2020年の国勢調査と生命表のオープンデータから、世代によって1票の重みがどれだけ違うかを R で試算します。"
 lang: ja
 date: "2023-04-23"
-categories: [Politics, e-Stat, jpstat, R]
+categories: [Official Statistics, R]
 image: quantify-vote-disparity-between-generations/plot_vote_disparity.png
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: "Guiding data processing with `adverbial::step_by_step()` in R"
+description: "Define step-by-step data processing workflows that guide users through each stage with adverbial::step_by_step() in R."
 lang: en
-categories: [adverbial, R]
+categories: [Data Wrangling, R]
 date: 2025-05-25
 ---
 

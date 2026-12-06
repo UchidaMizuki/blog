@@ -1,12 +1,13 @@
 ---
 title: "Julia JuMPで効用最大化問題を解いてみた（コンストラクタを使って）"
+description: "Julia のコンストラクタと抽象型を使って、コブ・ダグラス型や CES 型など異なる効用関数を同じコードで最大化します。"
 engine: julia
 lang: ja
-categories: [JuMP, Julia]
+categories: [Economics, Julia]
 date: "2025-04-30"
 ---
 
-[過去の記事](https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)で，Juliaの数理最適化ライブラリのJuMPを使って効用最大化問題を解く方法を紹介しました．
+[過去の記事](https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)で，Juliaの数理最適化ライブラリのJuMPを使って効用最大化問題を解く方法を紹介しました．
 
 過去の記事では，簡単な事例紹介としてコブ・ダグラス型効用関数を使った効用最大化問題を解く方法を紹介しましたが， 経済モデルでは，コブ・ダグラス型効用関数以外にも，CES型効用関数などの様々な効用関数が使われます． しかし，過去の記事で用いた実装方法では，効用関数を変更するたびに最適化問題の実装を変更する必要がありました．
 
@@ -44,7 +45,7 @@ cobb_douglas = CobbDouglasUtility([0.3, 0.4, 0.3])
 cobb_douglas([2., 3., 5.])
 ```
 
-さらに，[過去の記事](https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)と同様にマーシャルの需要関数`demand_marshallian()`を定義します．
+さらに，[過去の記事](https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)と同様にマーシャルの需要関数`demand_marshallian()`を定義します．
 
 `demand_marshallian()`により，コブ・ダグラス型効用関数の効用最大化問題の解析的な解を求めることができます．
 
@@ -68,7 +69,7 @@ quantities_analytical_cobb_douglas = demand_marshallian(
 
 ## 効用最大化問題の数値的な解
 
-[過去の記事](https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)のコードを少し変更することで，効用最大化問題を数値的に解くことができます．
+[過去の記事](https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)のコードを少し変更することで，効用最大化問題を数値的に解くことができます．
 
 過去の記事では，コブ・ダグラス型効用関数専用のコードを定義していましたが， 以下の関数`demand_marshallian_numerical`は，抽象型`AbstractEconomicUtility`を引数に取ることで， 様々な効用関数に対して同一のコードを使うことができます．
 
@@ -168,7 +169,7 @@ quantities_analytical_ces
 
 ## まとめ
 
-この記事では，[過去の記事](https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)で紹介した効用最大化問題をJuliaのコンストラクタを用いて拡張することで，様々な効用関数に対して同一のコードを使うことができることを示しました．
+この記事では，[過去の記事](https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html)で紹介した効用最大化問題をJuliaのコンストラクタを用いて拡張することで，様々な効用関数に対して同一のコードを使うことができることを示しました．
 
 このような仕組みを活用することで効用関数を実装した際に， 自動的に最適化問題の解析的な解と数値的な解の整合性を確認することができ， 効用関数に対するテストを実装するのが容易になることが期待されます[^1]．
 

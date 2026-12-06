@@ -1,12 +1,13 @@
 ---
 title: "Quantifying the Generational 'Vote-Value Disparity'"
+description: "Using the 2020 census and life tables, estimate in R how much the weight of a vote differs between generations in Japan."
 lang: en
 date: "2023-04-23"
-categories: [Politics, e-Stat, jpstat, R]
+categories: [Official Statistics, R]
 image: quantify-vote-disparity-between-generations/plot_vote_disparity.png
 ---
 
-Note: This article is translated from [my Japanese article](https://uchidamizuki.quarto.pub/blog/posts/2023/04/quantify-vote-disparity-between-generations.html).
+Note: This article is translated from [my Japanese article](https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations.html).
 
 ## What Is the "Vote-Value Disparity"?
 

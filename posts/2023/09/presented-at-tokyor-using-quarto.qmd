@@ -1,7 +1,8 @@
 ---
 title: "Quartoを活用してTokyo.Rで発表しました"
+description: "Tokyo.R の LT で jpstat パッケージを紹介した発表の資料と、Quarto でスライドを作って公開した手順をまとめます。"
 lang: ja
-categories: [e-Stat, LT, Tokyo.R, R]
+categories: [Talks, Official Statistics, R]
 date: "2023-09-03"
 ---
 
