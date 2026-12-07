@@ -1,5 +1,6 @@
 ---
 title: "UchidaMizuki's Blog"
+description: "R によるデータ分析・統計のノート。日本の公的統計や地域データの扱いが中心です。"
 listing:
   contents: posts
   sort: "date desc"

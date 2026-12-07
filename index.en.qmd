@@ -1,5 +1,6 @@
 ---
 title: "UchidaMizuki's Blog"
+description: "Notes on data analysis and statistics with R, centered on Japanese official statistics and regional data."
 listing:
   contents: posts
   sort: "date desc"
