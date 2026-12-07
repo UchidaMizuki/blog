@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="シミュレーションデータで LiNGAM を試し、変数間の関係が非線形だと因果の向きを誤推定しうることを示します。">
 <title>LiNGAMによる因果探索では関数形に注意しよう – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -64,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -99,9 +101,23 @@ gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 </script><meta name="mermaid-theme" content="default">
 <script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script><script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script><link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
 <link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="LiNGAMによる因果探索では関数形に注意しよう – UchidaMizuki’s Blog">
+<meta property="og:description" content="シミュレーションデータで LiNGAM を試し、変数間の関係が非線形だと因果の向きを誤推定しうることを示します。">
+<meta property="og:image" content="https://uchidamizuki.com/blog/logo.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="67">
+<meta property="og:image:width" content="67">
+<meta name="twitter:title" content="LiNGAMによる因果探索では関数形に注意しよう – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="シミュレーションデータで LiNGAM を試し、変数間の関係が非線形だと因果の向きを誤推定しうることを示します。">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/logo.png">
+<meta name="twitter:image-height" content="67">
+<meta name="twitter:image-width" content="67">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -125,18 +141,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -146,11 +167,15 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">LiNGAMによる因果探索では関数形に注意しよう</h1>
-                                <div class="quarto-categories">
+                  <div>
+        <div class="description">
+          シミュレーションデータで LiNGAM を試し、変数間の関係が非線形だと因果の向きを誤推定しうることを示します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Statistics &amp; Math</div>
                 <div class="quarto-category">R</div>
                 <div class="quarto-category">Python</div>
-                <div class="quarto-category">Causal Inference</div>
-                <div class="quarto-category">LiNGAM</div>
               </div>
                   </div>
   </div>
@@ -158,6 +183,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -173,7 +204,21 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li><a href="#lingam%E3%81%AB%E3%82%88%E3%82%8B%E5%9B%A0%E6%9E%9C%E6%8E%A2%E7%B4%A2" id="toc-lingamによる因果探索" class="nav-link active" data-scroll-target="#lingamによる因果探索">LiNGAMによる因果探索</a></li>
+  <li>
+<a href="#%E9%96%A2%E6%95%B0%E5%BD%A2%E3%81%8Clingam%E3%81%AE%E6%8E%A8%E5%AE%9A%E3%81%AB%E4%B8%8E%E3%81%88%E3%82%8B%E5%BD%B1%E9%9F%BF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" id="toc-関数形がlingamの推定に与える影響について" class="nav-link" data-scroll-target="#関数形がlingamの推定に与える影響について">関数形がLiNGAMの推定に与える影響について</a>
+  <ul class="collapse">
+<li><a href="#%E5%9B%A0%E6%9E%9C%E3%82%B0%E3%83%A9%E3%83%95%E3%81%AB%E6%8E%9B%E3%81%91%E7%AE%97%E3%81%8C%E5%90%AB%E3%81%BE%E3%82%8C%E3%82%8B%E3%82%B1%E3%83%BC%E3%82%B9fun%E3%81%8C" id="toc-因果グラフに掛け算が含まれるケースfunが" class="nav-link" data-scroll-target="#因果グラフに掛け算が含まれるケースfunが">因果グラフに掛け算が含まれるケース（<code>fun</code>が<code>*</code>）</a></li>
+  <li><a href="#%E5%9B%A0%E6%9E%9C%E3%82%B0%E3%83%A9%E3%83%95%E3%81%AB%E3%81%B9%E3%81%8D%E4%B9%97%E3%81%8C%E5%90%AB%E3%81%BE%E3%82%8C%E3%82%8B%E3%82%B1%E3%83%BC%E3%82%B9fun%E3%81%8C" id="toc-因果グラフにべき乗が含まれるケースfunが" class="nav-link" data-scroll-target="#因果グラフにべき乗が含まれるケースfunが">因果グラフにべき乗が含まれるケース（<code>fun</code>が<code>**</code>）</a></li>
+  </ul>
+</li>
+  <li><a href="#%E3%81%BE%E3%81%A8%E3%82%81" id="toc-まとめ" class="nav-link" data-scroll-target="#まとめ">まとめ</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content"><section id="lingamによる因果探索" class="level2"><h2 class="anchored" data-anchor-id="lingamによる因果探索">LiNGAMによる因果探索</h2>
 <p>LiNGAM（Linear Non-Gaussian Acyclic Model）は代表的な因果探索手法の一つで，近年は市販のソフトウェア等にも実装されるなど実務での活用が進んでいるようです．LiNGAMは，その名の通り，関数形が線形かつ誤差項がガウス分布（正規分布）以外に従う場合に，データから因果関係を明らかにすることができる手法です．</p>

@@ -7,7 +7,9 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
 <meta name="dcterms.date" content="2024-12-23">
+<meta name="description" content="Tips for turning human-oriented Excel sheets into tidy data in R with readxl, tidyxl and unpivotr.">
 <title>Tips for Tidying Excel Files with R – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -65,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -99,9 +101,23 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 </script><link href="../../../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-<script src="../../../site_libs/pagedtable-1.1/js/pagedtable.js"></script><link rel="stylesheet" href="../../../styles.css">
+<script src="../../../site_libs/pagedtable-1.1/js/pagedtable.js"></script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Tips for Tidying Excel Files with R – UchidaMizuki’s Blog">
+<meta property="og:description" content="Tips for turning human-oriented Excel sheets into tidy data in R with readxl, tidyxl and unpivotr.">
+<meta property="og:image" content="https://uchidamizuki.com/blog/en/posts/2024/12/tips-for-tidying-excel-file-with-r_files/figure-html/weather-forecast-plot-1.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="4800">
+<meta property="og:image:width" content="8000">
+<meta name="twitter:title" content="Tips for Tidying Excel Files with R – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="Tips for turning human-oriented Excel sheets into tidy data in R with readxl, tidyxl and unpivotr.">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/en/posts/2024/12/tips-for-tidying-excel-file-with-r_files/figure-html/weather-forecast-plot-1.png">
+<meta name="twitter:image-height" content="4800">
+<meta name="twitter:image-width" content="8000">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/en/posts/2024/12/tips-for-tidying-excel-file-with-r.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -125,18 +141,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -146,11 +167,14 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Tips for Tidying Excel Files with R</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">R</div>
-                <div class="quarto-category">Excel</div>
-                <div class="quarto-category">Tidy Data</div>
+                  <div>
+        <div class="description">
+          Tips for turning human-oriented Excel sheets into tidy data in R with readxl, tidyxl and unpivotr.
+        </div>
+      </div>
+                          <div class="quarto-categories">
                 <div class="quarto-category">Data Wrangling</div>
+                <div class="quarto-category">R</div>
               </div>
                   </div>
   </div>
@@ -158,6 +182,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">Published</div>
@@ -173,9 +203,33 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#before-tidying-an-excel-file" id="toc-before-tidying-an-excel-file" class="nav-link active" data-scroll-target="#before-tidying-an-excel-file">Before tidying an Excel file</a></li>
+  <li><a href="#the-gap-between-humans-and-machines-in-data-formats" id="toc-the-gap-between-humans-and-machines-in-data-formats" class="nav-link" data-scroll-target="#the-gap-between-humans-and-machines-in-data-formats">The “gap between humans and machines” in data formats</a></li>
+  <li><a href="#interpreting-the-table-structure-of-an-excel-file" id="toc-interpreting-the-table-structure-of-an-excel-file" class="nav-link" data-scroll-target="#interpreting-the-table-structure-of-an-excel-file">Interpreting the table structure of an Excel file</a></li>
+  <li>
+<a href="#tidying-an-excel-file-with-readxl" id="toc-tidying-an-excel-file-with-readxl" class="nav-link" data-scroll-target="#tidying-an-excel-file-with-readxl">Tidying an Excel file with readxl</a>
+  <ul class="collapse">
+<li><a href="#reading-column-names-and-handling-merged-cells" id="toc-reading-column-names-and-handling-merged-cells" class="nav-link" data-scroll-target="#reading-column-names-and-handling-merged-cells">1. Reading column names and handling merged cells</a></li>
+  <li><a href="#creating-column-names-and-reading-the-data" id="toc-creating-column-names-and-reading-the-data" class="nav-link" data-scroll-target="#creating-column-names-and-reading-the-data">2. Creating column names and reading the data</a></li>
+  <li><a href="#converting-to-tidy-data" id="toc-converting-to-tidy-data" class="nav-link" data-scroll-target="#converting-to-tidy-data">3. Converting to tidy data</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#tidying-an-excel-file-with-tidyxl-and-unpivotr" id="toc-tidying-an-excel-file-with-tidyxl-and-unpivotr" class="nav-link" data-scroll-target="#tidying-an-excel-file-with-tidyxl-and-unpivotr">Tidying an Excel file with tidyxl and unpivotr</a>
+  <ul class="collapse">
+<li><a href="#reading-the-excel-file" id="toc-reading-the-excel-file" class="nav-link" data-scroll-target="#reading-the-excel-file">1. Reading the Excel file</a></li>
+  <li><a href="#converting-to-tidy-data-1" id="toc-converting-to-tidy-data-1" class="nav-link" data-scroll-target="#converting-to-tidy-data-1">2. Converting to tidy data</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html">my Japanese article</a>.</p>
+<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html">my Japanese article</a>.</p>
 <p>This article is the 23rd-day entry for <a href="https://qiita.com/advent-calendar/2024/rlang">R Advent Calendar 2024</a>.</p>
 <p>In data analysis, data preprocessing is unavoidable. Recently, creating machine-readable data has become increasingly important, but arranging data into a format that is easy to read for both humans and machines is not easy.</p>
 <p>So, in this article, I introduce some tips for tidying Excel files with R—files that are often created with human readers in mind. This article mainly focuses on tips for Excel files, but I think they can also be applied to other data formats such as CSV files.</p>

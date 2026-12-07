@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="R Shiny と jpgrid パッケージで作った、地域メッシュデータを生成・可視化する Web アプリを紹介します。">
 <title>地域メッシュデータのためのWEBアプリをつくりました（R Shiny&amp;jpgrid） – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -64,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -97,9 +99,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="地域メッシュデータのためのWEBアプリをつくりました（R Shiny&amp;jpgrid） – UchidaMizuki’s Blog">
+<meta property="og:description" content="R Shiny と jpgrid パッケージで作った、地域メッシュデータを生成・可視化する Web アプリを紹介します。">
+<meta property="og:image" content="https://uchidamizuki.com/blog/posts/2023/02/images/grid_city.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="963">
+<meta property="og:image:width" content="1870">
+<meta name="twitter:title" content="地域メッシュデータのためのWEBアプリをつくりました（R Shiny&amp;jpgrid） – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="R Shiny と jpgrid パッケージで作った、地域メッシュデータを生成・可視化する Web アプリを紹介します。">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/posts/2023/02/images/grid_city.png">
+<meta name="twitter:image-height" content="963">
+<meta name="twitter:image-width" content="1870">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -123,18 +139,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -144,9 +165,14 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">地域メッシュデータのためのWEBアプリをつくりました（R Shiny&amp;jpgrid）</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">Shiny</div>
-                <div class="quarto-category">jpgrid</div>
+                  <div>
+        <div class="description">
+          R Shiny と jpgrid パッケージで作った、地域メッシュデータを生成・可視化する Web アプリを紹介します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Official Statistics</div>
+                <div class="quarto-category">Visualization</div>
                 <div class="quarto-category">R</div>
               </div>
                   </div>
@@ -155,6 +181,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -170,7 +202,22 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li><a href="#%E3%81%93%E3%81%AE%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" id="toc-このアプリについて" class="nav-link active" data-scroll-target="#このアプリについて">このアプリについて</a></li>
+  <li>
+<a href="#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AE%E6%8F%90%E4%BE%9B%E6%A9%9F%E8%83%BD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" id="toc-アプリの提供機能について" class="nav-link" data-scroll-target="#アプリの提供機能について">アプリの提供機能について</a>
+  <ul class="collapse">
+<li><a href="#%E5%B8%82%E5%8C%BA%E7%94%BA%E6%9D%91%E5%88%A5%E3%81%AE%E5%9C%B0%E5%9F%9F%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5%E3%83%87%E3%83%BC%E3%82%BF%E7%94%9F%E6%88%90" id="toc-市区町村別の地域メッシュデータ生成" class="nav-link" data-scroll-target="#市区町村別の地域メッシュデータ生成">市区町村別の地域メッシュデータ生成</a></li>
+  <li><a href="#%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5%E6%96%87%E5%AD%97%E5%88%97%E3%82%92%E5%90%AB%E3%82%80%E8%A1%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E5%9C%B0%E5%9F%9F%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5%E3%83%87%E3%83%BC%E3%82%BF%E7%94%9F%E6%88%90" id="toc-メッシュ文字列を含む表データから地域メッシュデータ生成" class="nav-link" data-scroll-target="#メッシュ文字列を含む表データから地域メッシュデータ生成">メッシュ文字列を含む表データから地域メッシュデータ生成</a></li>
+  <li><a href="#%E7%B5%8C%E5%BA%A6%E7%B7%AF%E5%BA%A6%E3%82%92%E5%90%AB%E3%82%80%E8%A1%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E5%9C%B0%E5%9F%9F%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5%E3%83%87%E3%83%BC%E3%82%BF%E7%94%9F%E6%88%90" id="toc-経度緯度を含む表データから地域メッシュデータ生成" class="nav-link" data-scroll-target="#経度緯度を含む表データから地域メッシュデータ生成">経度・緯度を含む表データから地域メッシュデータ生成</a></li>
+  </ul>
+</li>
+  <li><a href="#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB" id="toc-おわりに" class="nav-link" data-scroll-target="#おわりに">おわりに</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content"><section id="このアプリについて" class="level2"><h2 class="anchored" data-anchor-id="このアプリについて">このアプリについて</h2>
 <p><a href="https://shiny.rstudio.com">R Shiny</a>を使って<a href="https://uchidamizuki.shinyapps.io/jpgrid-app/">地域メッシュデータを使うためのWEBアプリ</a>をつくってみました．</p>

@@ -7,7 +7,9 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
 <meta name="dcterms.date" content="2023-04-23">
+<meta name="description" content="Using the 2020 census and life tables, estimate in R how much the weight of a vote differs between generations in Japan.">
 <title>Quantifying the Generational ‘Vote-Value Disparity’ – UchidaMizuki's Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -65,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,9 +100,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Quantifying the Generational ‘Vote-Value Disparity’ – UchidaMizuki’s Blog">
+<meta property="og:description" content="Using the 2020 census and life tables, estimate in R how much the weight of a vote differs between generations in Japan.">
+<meta property="og:image" content="https://uchidamizuki.com/blog/en/posts/2023/04/quantify-vote-disparity-between-generations/plot_vote_disparity.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="1499">
+<meta property="og:image:width" content="2100">
+<meta name="twitter:title" content="Quantifying the Generational ‘Vote-Value Disparity’ – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="Using the 2020 census and life tables, estimate in R how much the weight of a vote differs between generations in Japan.">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/en/posts/2023/04/quantify-vote-disparity-between-generations/plot_vote_disparity.png">
+<meta name="twitter:image-height" content="1499">
+<meta name="twitter:image-width" content="2100">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/en/posts/2023/04/quantify-vote-disparity-between-generations.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -124,18 +140,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -145,10 +166,13 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Quantifying the Generational ‘Vote-Value Disparity’</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">Politics</div>
-                <div class="quarto-category">e-Stat</div>
-                <div class="quarto-category">jpstat</div>
+                  <div>
+        <div class="description">
+          Using the 2020 census and life tables, estimate in R how much the weight of a vote differs between generations in Japan.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Official Statistics</div>
                 <div class="quarto-category">R</div>
               </div>
                   </div>
@@ -157,6 +181,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">Published</div>
@@ -172,9 +202,29 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li>
+<a href="#what-is-the-vote-value-disparity" id="toc-what-is-the-vote-value-disparity" class="nav-link active" data-scroll-target="#what-is-the-vote-value-disparity">What Is the “Vote-Value Disparity”?</a>
+  <ul class="collapse">
+<li><a href="#what-is-the-generational-vote-value-disparity" id="toc-what-is-the-generational-vote-value-disparity" class="nav-link" data-scroll-target="#what-is-the-generational-vote-value-disparity">What Is the Generational “Vote-Value Disparity”?</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#quantifying-the-generational-vote-value-disparity" id="toc-quantifying-the-generational-vote-value-disparity" class="nav-link" data-scroll-target="#quantifying-the-generational-vote-value-disparity">Quantifying the Generational “Vote-Value Disparity”</a>
+  <ul class="collapse">
+<li><a href="#about-the-data-used" id="toc-about-the-data-used" class="nav-link" data-scroll-target="#about-the-data-used">About the Data Used</a></li>
+  <li><a href="#comparing-the-population-pyramids-of-the-census-population-and-the-life-table-stationary-population" id="toc-comparing-the-population-pyramids-of-the-census-population-and-the-life-table-stationary-population" class="nav-link" data-scroll-target="#comparing-the-population-pyramids-of-the-census-population-and-the-life-table-stationary-population">Comparing the “Population Pyramids” of the Census Population and the Life Table Stationary Population</a></li>
+  <li><a href="#quantifying-the-generational-vote-value-disparity-based-on-the-population-pyramid" id="toc-quantifying-the-generational-vote-value-disparity-based-on-the-population-pyramid" class="nav-link" data-scroll-target="#quantifying-the-generational-vote-value-disparity-based-on-the-population-pyramid">Quantifying the Generational “Vote-Value Disparity” Based on the “Population Pyramid”</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/04/quantify-vote-disparity-between-generations.html">my Japanese article</a>.</p>
+<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations.html">my Japanese article</a>.</p>
 <section id="what-is-the-vote-value-disparity" class="level2"><h2 class="anchored" data-anchor-id="what-is-the-vote-value-disparity">What Is the “Vote-Value Disparity”?</h2>
 <p>Since it’s currently election season<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, I’d like to use open data to quantify the “vote-value disparity,” an issue that often comes up.</p>
 <p>The “vote-value disparity” usually refers to the fact that the number of eligible voters per elected representative differs by region (electoral district) — in other words, the number of votes needed to elect one representative differs by region. For example, in the 2022 House of Councillors election, the “vote-value disparity” is said to have reached a maximum of 3.03 times<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>

@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="PCR 検査の陽性的中率を例に、ベイズの定理がなぜ重要なのかを数式と具体的な数値で説明します。">
 <title>なぜベイズの定理が重要なのかーPCR検査を例にー – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -29,7 +31,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -62,7 +64,8 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -88,8 +91,21 @@ window.Quarto = {
   typesetMath
 };
 </script><link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="なぜベイズの定理が重要なのかーPCR検査を例にー – UchidaMizuki’s Blog">
+<meta property="og:description" content="PCR 検査の陽性的中率を例に、ベイズの定理がなぜ重要なのかを数式と具体的な数値で説明します。">
+<meta property="og:image" content="https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important/bayes-theorem.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="83">
+<meta property="og:image:width" content="855">
+<meta name="twitter:title" content="なぜベイズの定理が重要なのかーPCR検査を例にー – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="PCR 検査の陽性的中率を例に、ベイズの定理がなぜ重要なのかを数式と具体的な数値で説明します。">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important/bayes-theorem.png">
+<meta name="twitter:image-height" content="83">
+<meta name="twitter:image-width" content="855">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -113,18 +129,23 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -134,10 +155,14 @@ window.Quarto = {
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">なぜベイズの定理が重要なのかーPCR検査を例にー</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">Bayes</div>
+                  <div>
+        <div class="description">
+          PCR 検査の陽性的中率を例に、ベイズの定理がなぜ重要なのかを数式と具体的な数値で説明します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Statistics &amp; Math</div>
                 <div class="quarto-category">R</div>
-                <div class="quarto-category">Statistics</div>
               </div>
                   </div>
   </div>
@@ -145,6 +170,12 @@ window.Quarto = {
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -160,7 +191,15 @@ window.Quarto = {
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li><a href="#%E3%83%99%E3%82%A4%E3%82%BA%E3%81%AE%E5%AE%9A%E7%90%86%E3%81%A8%E3%81%AF" id="toc-ベイズの定理とは" class="nav-link active" data-scroll-target="#ベイズの定理とは">ベイズの定理とは？</a></li>
+  <li><a href="#%E3%81%AA%E3%81%9C%E3%83%99%E3%82%A4%E3%82%BA%E3%81%AE%E5%AE%9A%E7%90%86%E3%81%8C%E9%87%8D%E8%A6%81%E3%81%AA%E3%81%AE%E3%81%8B" id="toc-なぜベイズの定理が重要なのか" class="nav-link" data-scroll-target="#なぜベイズの定理が重要なのか">なぜベイズの定理が重要なのか？</a></li>
+  <li><a href="#%E3%81%BE%E3%81%A8%E3%82%81" id="toc-まとめ" class="nav-link" data-scroll-target="#まとめ">まとめ</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content"><section id="ベイズの定理とは" class="level2"><h2 class="anchored" data-anchor-id="ベイズの定理とは">ベイズの定理とは？</h2>
 <p>この記事では，コロナ禍で普及したPCR検査を例に，統計学において最も有名な定理の一つであるベイズの定理の重要性について説明したいと思います．</p>

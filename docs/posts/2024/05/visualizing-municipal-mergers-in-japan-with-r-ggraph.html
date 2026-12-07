@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="jpcity パッケージが内部で持つ市町村合併のネットワークを、ggraph で都道府県ごとに可視化します。">
 <title>R ggraphで全国の市町村合併を可視化する – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -64,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -97,9 +99,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="R ggraphで全国の市町村合併を可視化する – UchidaMizuki’s Blog">
+<meta property="og:description" content="jpcity パッケージが内部で持つ市町村合併のネットワークを、ggraph で都道府県ごとに可視化します。">
+<meta property="og:image" content="https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph_files/figure-html/市町村合併の可視化-1.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="2304">
+<meta property="og:image:width" content="1344">
+<meta name="twitter:title" content="R ggraphで全国の市町村合併を可視化する – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="jpcity パッケージが内部で持つ市町村合併のネットワークを、ggraph で都道府県ごとに可視化します。">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph_files/figure-html/市町村合併の可視化-1.png">
+<meta name="twitter:image-height" content="2304">
+<meta name="twitter:image-width" content="1344">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -123,18 +139,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -144,10 +165,15 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">R ggraphで全国の市町村合併を可視化する</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">jpcity</div>
+                  <div>
+        <div class="description">
+          jpcity パッケージが内部で持つ市町村合併のネットワークを、ggraph で都道府県ごとに可視化します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Official Statistics</div>
+                <div class="quarto-category">Visualization</div>
                 <div class="quarto-category">R</div>
-                <div class="quarto-category">ggraph</div>
               </div>
                   </div>
   </div>
@@ -155,6 +181,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -170,9 +202,16 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li><a href="#%E5%8F%82%E8%80%83%E8%A8%98%E4%BA%8B" id="toc-参考記事" class="nav-link active" data-scroll-target="#参考記事">参考記事</a></li>
+  <li><a href="#%E9%83%BD%E9%81%93%E5%BA%9C%E7%9C%8C%E5%88%A5%E3%81%AE%E5%B8%82%E7%94%BA%E6%9D%91%E5%90%88%E4%BD%B5%E3%81%AE%E5%8F%AF%E8%A6%96%E5%8C%96%E7%B5%90%E6%9E%9C" id="toc-都道府県別の市町村合併の可視化結果" class="nav-link" data-scroll-target="#都道府県別の市町村合併の可視化結果">都道府県別の市町村合併の可視化結果</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content"><p>昨日，<a href="https://uchidamizuki.quarto.pub/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">こちらの記事</a>でjpcityパッケージを紹介しました． jpcityパッケージでは，内部的に過去の全国の市町村合併（廃置分合）をネットワーク化することで，異なる時点間での市区町村コードの対応付けを行っています．</p>
+<main class="content quarto-banner-title-block" id="quarto-document-content"><p>昨日，<a href="https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">こちらの記事</a>でjpcityパッケージを紹介しました． jpcityパッケージでは，内部的に過去の全国の市町村合併（廃置分合）をネットワーク化することで，異なる時点間での市区町村コードの対応付けを行っています．</p>
 <p>この記事では，jpcityパッケージが内部で使用する市町村合併ネットワークを以下の方針で可視化しみます．</p>
 <ul>
 <li>1970年4月1日～2024年4月1日にかけての市町村合併や市・町制施行を都道府県ごとに可視化</li>
@@ -181,7 +220,7 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 </ul>
 <section id="参考記事" class="level3"><h3 class="anchored" data-anchor-id="参考記事">参考記事</h3>
 <ul>
-<li><a href="https://uchidamizuki.quarto.pub/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">Rで市区町村データをスマートに整形しよう（市町村合併や政令指定都市の集計処理など）</a></li>
+<li><a href="https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">Rで市区町村データをスマートに整形しよう（市町村合併や政令指定都市の集計処理など）</a></li>
 </ul></section><section id="都道府県別の市町村合併の可視化結果" class="level3"><h3 class="anchored" data-anchor-id="都道府県別の市町村合併の可視化結果">都道府県別の市町村合併の可視化結果</h3>
 <p>以下に市町村合併の可視化結果を示します．データ上の不備等に気づかれた方はコメント等でお知らせいただければ幸いです． ラベルが重なって見づらい箇所があることをご了承ください．</p>
 <div class="cell">

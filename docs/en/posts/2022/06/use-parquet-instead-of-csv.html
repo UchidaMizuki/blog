@@ -7,7 +7,9 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
 <meta name="dcterms.date" content="2022-06-12">
+<meta name="description" content="Why Parquet beats CSV for data analysis: smaller files, simpler reading, querying larger-than-memory data, and sharing data between R and Python.">
 <title>Let’s try using Parquet instead of CSV – UchidaMizuki's Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -65,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,9 +100,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Let’s try using Parquet instead of CSV – UchidaMizuki’s Blog">
+<meta property="og:description" content="Why Parquet beats CSV for data analysis: smaller files, simpler reading, querying larger-than-memory data, and sharing data between R and Python.">
+<meta property="og:image" content="https://uchidamizuki.com/blog/en/logo.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="67">
+<meta property="og:image:width" content="67">
+<meta name="twitter:title" content="Let’s try using Parquet instead of CSV – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="Why Parquet beats CSV for data analysis: smaller files, simpler reading, querying larger-than-memory data, and sharing data between R and Python.">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/en/logo.png">
+<meta name="twitter:image-height" content="67">
+<meta name="twitter:image-width" content="67">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/en/posts/2022/06/use-parquet-instead-of-csv.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -124,18 +140,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -145,9 +166,13 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Let’s try using Parquet instead of CSV</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">parquet</div>
-                <div class="quarto-category">arrow</div>
+                  <div>
+        <div class="description">
+          Why Parquet beats CSV for data analysis: smaller files, simpler reading, querying larger-than-memory data, and sharing data between R and Python.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Data Wrangling</div>
                 <div class="quarto-category">R</div>
                 <div class="quarto-category">Python</div>
               </div>
@@ -157,6 +182,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">Published</div>
@@ -172,9 +203,27 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#preparing-sample-data" id="toc-preparing-sample-data" class="nav-link active" data-scroll-target="#preparing-sample-data">Preparing sample data</a></li>
+  <li><a href="#saving-csv-and-parquet-files" id="toc-saving-csv-and-parquet-files" class="nav-link" data-scroll-target="#saving-csv-and-parquet-files">Saving CSV and Parquet files</a></li>
+  <li>
+<a href="#advantages-of-parquet-compared-to-csv" id="toc-advantages-of-parquet-compared-to-csv" class="nav-link" data-scroll-target="#advantages-of-parquet-compared-to-csv">Advantages of Parquet compared to CSV</a>
+  <ul class="collapse">
+<li><a href="#advantage-1-smaller-file-size-than-csv" id="toc-advantage-1-smaller-file-size-than-csv" class="nav-link" data-scroll-target="#advantage-1-smaller-file-size-than-csv">Advantage 1: Smaller file size than CSV</a></li>
+  <li><a href="#advantage-2-easier-to-read-than-csv" id="toc-advantage-2-easier-to-read-than-csv" class="nav-link" data-scroll-target="#advantage-2-easier-to-read-than-csv">Advantage 2: Easier to read than CSV</a></li>
+  <li><a href="#advantage-3-better-suited-than-csv-for-reading-and-aggregating-big-data" id="toc-advantage-3-better-suited-than-csv-for-reading-and-aggregating-big-data" class="nav-link" data-scroll-target="#advantage-3-better-suited-than-csv-for-reading-and-aggregating-big-data">Advantage 3: Better suited than CSV for reading and aggregating big data</a></li>
+  <li><a href="#advantage-4-can-handle-datasets-made-up-of-multiple-files" id="toc-advantage-4-can-handle-datasets-made-up-of-multiple-files" class="nav-link" data-scroll-target="#advantage-4-can-handle-datasets-made-up-of-multiple-files">Advantage 4: Can handle datasets made up of multiple files</a></li>
+  <li><a href="#advantage-5-well-suited-for-exchanging-data-between-r-and-python" id="toc-advantage-5-well-suited-for-exchanging-data-between-r-and-python" class="nav-link" data-scroll-target="#advantage-5-well-suited-for-exchanging-data-between-r-and-python">Advantage 5: Well-suited for exchanging data between R and Python</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2022/06/use-parquet-instead-of-csv.html">my Japanese article</a>.</p>
+<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2022/06/use-parquet-instead-of-csv.html">my Japanese article</a>.</p>
 <p>In this article, I introduce <strong><a href="https://parquet.apache.org">Parquet</a>, a promising alternative to CSV that is also well-suited for big data analysis</strong>.</p>
 <p>Now, <strong>data frames</strong> are one of the most fundamental data structures in data analysis. By using packages for manipulating data frames, such as <strong><a href="https://tibble.tidyverse.org">tibble</a>/<a href="https://dplyr.tidyverse.org">dplyr</a> in R</strong> and <strong><a href="https://pandas.pydata.org">pandas</a> in Python</strong>, we can <strong>carry out data analysis that used to be done with spreadsheet software like Excel even more efficiently</strong>.</p>
 <p>While data analysis tools have become this well-developed, <strong>CSV, which has high compatibility with software like Excel,</strong> is still widely used for storing data. However, CSV is not necessarily a file format well-suited for data analysis. So, let’s compare Parquet, which is increasingly being used <strong>as an alternative to CSV</strong>, with CSV.</p>

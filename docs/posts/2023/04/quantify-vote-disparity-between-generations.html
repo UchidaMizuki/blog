@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="2020年の国勢調査と生命表のオープンデータから、世代によって1票の重みがどれだけ違うかを R で試算します。">
 <title>世代間の「1票の格差」を定量化してみる – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -64,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -97,9 +99,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="世代間の「1票の格差」を定量化してみる – UchidaMizuki’s Blog">
+<meta property="og:description" content="2020年の国勢調査と生命表のオープンデータから、世代によって1票の重みがどれだけ違うかを R で試算します。">
+<meta property="og:image" content="https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations/plot_vote_disparity.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="1499">
+<meta property="og:image:width" content="2100">
+<meta name="twitter:title" content="世代間の「1票の格差」を定量化してみる – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="2020年の国勢調査と生命表のオープンデータから、世代によって1票の重みがどれだけ違うかを R で試算します。">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations/plot_vote_disparity.png">
+<meta name="twitter:image-height" content="1499">
+<meta name="twitter:image-width" content="2100">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -123,18 +139,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -144,10 +165,13 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">世代間の「1票の格差」を定量化してみる</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">Politics</div>
-                <div class="quarto-category">e-Stat</div>
-                <div class="quarto-category">jpstat</div>
+                  <div>
+        <div class="description">
+          2020年の国勢調査と生命表のオープンデータから、世代によって1票の重みがどれだけ違うかを R で試算します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Official Statistics</div>
                 <div class="quarto-category">R</div>
               </div>
                   </div>
@@ -156,6 +180,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -171,7 +201,27 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li>
+<a href="#%E7%A5%A8%E3%81%AE%E6%A0%BC%E5%B7%AE%E3%81%A8%E3%81%AF" id="toc-票の格差とは" class="nav-link active" data-scroll-target="#票の格差とは">「1票の格差」とは？</a>
+  <ul class="collapse">
+<li><a href="#%E4%B8%96%E4%BB%A3%E9%96%93%E3%81%AE1%E7%A5%A8%E3%81%AE%E6%A0%BC%E5%B7%AE%E3%81%A8%E3%81%AF" id="toc-世代間の1票の格差とは" class="nav-link" data-scroll-target="#世代間の1票の格差とは">世代間の「1票の格差」とは？</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%E4%B8%96%E4%BB%A3%E9%96%93%E3%81%AE1%E7%A5%A8%E3%81%AE%E6%A0%BC%E5%B7%AE%E3%82%92%E5%AE%9A%E9%87%8F%E5%8C%96%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B" id="toc-世代間の1票の格差を定量化してみる" class="nav-link" data-scroll-target="#世代間の1票の格差を定量化してみる">世代間の「1票の格差」を定量化してみる</a>
+  <ul class="collapse">
+<li><a href="#%E4%BD%BF%E7%94%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" id="toc-使用データについて" class="nav-link" data-scroll-target="#使用データについて">使用データについて</a></li>
+  <li><a href="#%E5%9B%BD%E5%8B%A2%E8%AA%BF%E6%9F%BB%E3%81%AE%E4%BA%BA%E5%8F%A3%E7%94%9F%E5%91%BD%E8%A1%A8%E3%81%AE%E5%AE%9A%E5%B8%B8%E4%BA%BA%E5%8F%A3%E3%81%AE%E4%BA%BA%E5%8F%A3%E3%83%94%E3%83%A9%E3%83%9F%E3%83%83%E3%83%89%E3%81%AE%E6%AF%94%E8%BC%83" id="toc-国勢調査の人口生命表の定常人口の人口ピラミッドの比較" class="nav-link" data-scroll-target="#国勢調査の人口生命表の定常人口の人口ピラミッドの比較">国勢調査の人口・生命表の定常人口の「人口ピラミッド」の比較</a></li>
+  <li><a href="#%E4%BA%BA%E5%8F%A3%E3%83%94%E3%83%A9%E3%83%9F%E3%83%83%E3%83%89%E3%81%AB%E5%9F%BA%E3%81%A5%E3%81%8F%E4%B8%96%E4%BB%A3%E9%96%93%E3%81%AE1%E7%A5%A8%E3%81%AE%E6%A0%BC%E5%B7%AE%E3%81%AE%E5%AE%9A%E9%87%8F%E5%8C%96" id="toc-人口ピラミッドに基づく世代間の1票の格差の定量化" class="nav-link" data-scroll-target="#人口ピラミッドに基づく世代間の1票の格差の定量化">「人口ピラミッド」に基づく世代間の「1票の格差」の定量化</a></li>
+  </ul>
+</li>
+  <li><a href="#%E3%81%BE%E3%81%A8%E3%82%81" id="toc-まとめ" class="nav-link" data-scroll-target="#まとめ">まとめ</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content"><section id="票の格差とは" class="level2"><h2 class="anchored" data-anchor-id="票の格差とは">「1票の格差」とは？</h2>
 <p>ちょうど選挙シーズンですので<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>，オープンデータを使って，しばしば問題になる「1票の格差」を定量化してみたいと思います．</p>

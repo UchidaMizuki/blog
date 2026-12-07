@@ -9,10 +9,18 @@
 <link>https://uchidamizuki.com/blog/en/</link>
 <atom:link href="https://uchidamizuki.com/blog/en/index.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on data analysis and statistics with R, centered on Japanese official statistics and regional data.</description>
+<image>
+<url>https://uchidamizuki.com/blog/en/logo.png</url>
+<title>UchidaMizuki&#39;s Blog</title>
+<link>https://uchidamizuki.com/blog/en/</link>
+<height>67</height>
+<width>67</width>
+</image>
 <generator>quarto-1.9.38</generator>
 <lastBuildDate>Tue, 25 Nov 2025 15:00:00 GMT</lastBuildDate>
 <item>
   <title>Reconstructing an income distribution from the median and Gini coefficient using the log-logistic distribution</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html</link>
   <description><![CDATA[ 
 
@@ -20,7 +28,7 @@
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html">my Japanese article</a>.</p>
 <p>In this article, I introduce a simple method for estimating an income distribution using only two representative statistics: the median income<sup>1</sup> and the Gini coefficient<sup>2</sup>.</p>
 <p>In this article, I focus on the <a href="https://en.wikipedia.org/wiki/Log-logistic_distribution">log-logistic distribution</a> as a probability distribution that can easily reproduce an income distribution from these two statistics.</p>
 <section id="modeling-the-income-distribution" class="level2">
@@ -511,13 +519,15 @@ font-style: inherit;">ggplotly</span>(plot_income_distribution)</span></code></p
 <li id="fn3"><p><a href="https://ja.wikipedia.org/wiki/%E8%B3%BC%E8%B2%B7%E5%8A%9B%E5%B9%B3%E4%BE%A1%E8%AA%AC#OECD%E7%B5%B1%E8%A8%88%E3%81%AE%E7%9B%B8%E5%AF%BE%E7%9A%84%E7%89%A9%E4%BE%A1%E6%B0%B4%E6%BA%96" class="uri">https://ja.wikipedia.org/wiki/%E8%B3%BC%E8%B2%B7%E5%8A%9B%E5%B9%B3%E4%BE%A1%E8%AA%AC#OECD%E7%B5%B1%E8%A8%88%E3%81%AE%E7%9B%B8%E5%AF%BE%E7%9A%84%E7%89%A9%E4%BE%A1%E6%B0%B4%E6%BA%96</a>↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>Statistics</category>
+  <category>Statistics &amp; Math</category>
+  <category>Economics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html</guid>
   <pubDate>Tue, 25 Nov 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Guiding data processing with adverbial::step_by_step() in R</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html</link>
   <description><![CDATA[ 
 
@@ -930,13 +940,14 @@ font-style: inherit;">end_step</span>()</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>adverbial</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html</guid>
   <pubDate>Sat, 24 May 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Solving Utility Maximisation Problems with Julia JuMP (Using Constructors)</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html</link>
   <description><![CDATA[ 
 
@@ -944,8 +955,8 @@ font-style: inherit;">end_step</span>()</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html">my Japanese article</a>.</p>
-<p>In <a href="https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">my previous article</a>, I introduced how to solve utility maximisation problems using JuMP, Julia’s mathematical optimisation library.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html">my Japanese article</a>.</p>
+<p>In <a href="https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">my previous article</a>, I introduced how to solve utility maximisation problems using JuMP, Julia’s mathematical optimisation library.</p>
 <p>In that article, I introduced, as a simple example, how to solve a utility maximisation problem using the Cobb-Douglas utility function. However, economic models use a variety of utility functions besides the Cobb-Douglas type, such as the CES utility function. With the implementation approach used in the previous article, though, we would have needed to modify the optimisation problem’s implementation every time we changed the utility function.</p>
 <p>So, in this article, I’ll introduce how to use Julia’s constructors to solve utility maximisation problems for different utility functions with the same code.</p>
 <section id="implementing-the-cobb-douglas-utility-function" class="level2">
@@ -1035,7 +1046,7 @@ font-style: inherit;">5</span>.])</span></code></pre></div></div>
 <pre><code>3.0963389922845703</code></pre>
 </div>
 </div>
-<p>Next, as in <a href="https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">the previous article</a>, we define the Marshallian demand function, <code>demand_marshallian()</code>.</p>
+<p>Next, as in <a href="https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">the previous article</a>, we define the Marshallian demand function, <code>demand_marshallian()</code>.</p>
 <p>With <code>demand_marshallian()</code>, we can find the analytical solution to the utility maximisation problem for the Cobb-Douglas utility function.</p>
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><span class="kw" style="color: #003B4F;
@@ -1104,7 +1115,7 @@ font-style: inherit;">100</span>.</span>
 </section>
 <section id="numerical-solution-to-the-utility-maximisation-problem" class="level2">
 <h2 class="anchored" data-anchor-id="numerical-solution-to-the-utility-maximisation-problem">Numerical Solution to the Utility Maximisation Problem</h2>
-<p>By slightly modifying the code from <a href="https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">the previous article</a>, we can solve the utility maximisation problem numerically.</p>
+<p>By slightly modifying the code from <a href="https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">the previous article</a>, we can solve the utility maximisation problem numerically.</p>
 <p>In the previous article, we defined code specific to the Cobb-Douglas utility function. However, the function <code>demand_marshallian_numerical</code> below takes the abstract type <code>AbstractEconomicUtility</code> as its argument, allowing the same code to be used for a variety of utility functions.</p>
 <div id="12" class="cell" data-execution_count="0">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><span class="im" style="color: #00769E;
@@ -1489,7 +1500,7 @@ font-style: inherit;">100</span>.</span>
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>In this article, I showed that by extending the utility maximisation problem introduced in <a href="https://uchidamizuki.quarto.pub/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">my previous article</a> using Julia’s constructors, we can use the same code for a variety of utility functions.</p>
+<p>In this article, I showed that by extending the utility maximisation problem introduced in <a href="https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">my previous article</a> using Julia’s constructors, we can use the same code for a variety of utility functions.</p>
 <p>By taking advantage of this mechanism, whenever we implement a new utility function, we can automatically check the consistency between the analytical and numerical solutions to the optimisation problem, which is expected to make it easier to implement tests for utility functions<sup>1</sup>.</p>
 
 
@@ -1502,13 +1513,14 @@ font-style: inherit;">100</span>.</span>
 <li id="fn1"><p>However, when I separately looked at the Leontief utility function, I was not able to successfully obtain a numerical solution. For special utility functions, it may be difficult to find a numerical solution, so it may be necessary to implement additional tests separately.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>JuMP</category>
+  <category>Economics</category>
   <category>Julia</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html</guid>
   <pubDate>Tue, 29 Apr 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Removing observation noise from proportion data</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2025/04/removal-of-observation-noise-from-proportion.html</link>
   <description><![CDATA[ 
 
@@ -1516,7 +1528,7 @@ font-style: inherit;">100</span>.</span>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2025/04/removal-of-observation-noise-from-proportion.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2025/04/removal-of-observation-noise-from-proportion.html">my Japanese article</a>.</p>
 <p>This article explains how to deal with the small number problem that often arises when working with proportion data (values obtained by division), such as the following.</p>
 <ul>
 <li>Infection rates of a disease by region</li>
@@ -2036,14 +2048,14 @@ font-style: inherit;">coord_obs_pred</span>()</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>Statistics</category>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
-  <category>Bayes</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2025/04/removal-of-observation-noise-from-proportion.html</guid>
   <pubDate>Sat, 12 Apr 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Solving Utility Maximisation Problems with Julia’s JuMP (A Simple Example)</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html</link>
   <description><![CDATA[ 
 
@@ -2051,7 +2063,7 @@ font-style: inherit;">coord_obs_pred</span>()</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">my Japanese article</a>.</p>
 <p>In this article, I use Julia’s mathematical optimization library JuMP to solve a utility maximization problem based on the Cobb-Douglas utility function, which is commonly used in economics.</p>
 <p>The utility maximization of a Cobb-Douglas utility function can be solved analytically, so it isn’t strictly necessary to use Julia JuMP to solve it. Here, however, in order to learn how to use Julia JuMP, I deliberately compare the analytical solution with the numerical one.</p>
 <section id="cobb-douglas-utility-function" class="level2">
@@ -2371,13 +2383,14 @@ This program contains Ipopt, a library for large-scale nonlinear optimization.
 ↩︎</li>
 </ol>
 </section></div> ]]></description>
-  <category>JuMP</category>
+  <category>Economics</category>
   <category>Julia</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html</guid>
   <pubDate>Sun, 16 Feb 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Tips for Tidying Excel Files with R</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/12/tips-for-tidying-excel-file-with-r.html</link>
   <description><![CDATA[ 
 
@@ -2385,7 +2398,7 @@ This program contains Ipopt, a library for large-scale nonlinear optimization.
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html">my Japanese article</a>.</p>
 <p>This article is the 23rd-day entry for <a href="https://qiita.com/advent-calendar/2024/rlang">R Advent Calendar 2024</a>.</p>
 <p>In data analysis, data preprocessing is unavoidable. Recently, creating machine-readable data has become increasingly important, but arranging data into a format that is easy to read for both humans and machines is not easy.</p>
 <p>So, in this article, I introduce some tips for tidying Excel files with R—files that are often created with human readers in mind. This article mainly focuses on tips for Excel files, but I think they can also be applied to other data formats such as CSV files.</p>
@@ -3528,15 +3541,14 @@ font-style: inherit;">10</span>)</span></code></pre></div></div>
 <li id="fn4"><p>By using <a href="https://readxl.tidyverse.org/reference/cell-specification.html">cellranger</a>, you can also specify cell ranges in detail.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>R</category>
-  <category>Excel</category>
-  <category>Tidy Data</category>
   <category>Data Wrangling</category>
+  <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/12/tips-for-tidying-excel-file-with-r.html</guid>
   <pubDate>Sun, 22 Dec 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Visualizing Municipal Mergers in Japan with R’s ggraph</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html</link>
   <description><![CDATA[ 
 
@@ -3544,8 +3556,8 @@ font-style: inherit;">10</span>)</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html">my Japanese article</a>.</p>
-<p>Yesterday, I introduced the jpcity package in <a href="https://uchidamizuki.quarto.pub/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">this article</a>. Internally, the jpcity package builds a network of Japan’s past municipal mergers (formally called <em>haichi bungō</em>, i.e., the establishment, abolition, and merger of municipalities) in order to map municipality codes across different points in time.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html">my Japanese article</a>.</p>
+<p>Yesterday, I introduced the jpcity package in <a href="https://uchidamizuki.com/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">this article</a>. Internally, the jpcity package builds a network of Japan’s past municipal mergers (formally called <em>haichi bungō</em>, i.e., the establishment, abolition, and merger of municipalities) in order to map municipality codes across different points in time.</p>
 <p>In this article, I’ll visualize the municipal merger network used internally by the jpcity package, following these guidelines:</p>
 <ul>
 <li>Visualize municipal mergers and city/town incorporations from April 1, 1970 to April 1, 2024, by prefecture</li>
@@ -3555,7 +3567,7 @@ font-style: inherit;">10</span>)</span></code></pre></div></div>
 <section id="references" class="level3">
 <h3 class="anchored" data-anchor-id="references">References</h3>
 <ul>
-<li><a href="https://uchidamizuki.quarto.pub/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">Let’s Smartly Format Municipal Data in R (aggregating municipal mergers, designated cities, etc.)</a></li>
+<li><a href="https://uchidamizuki.com/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">Let’s Smartly Format Municipal Data in R (aggregating municipal mergers, designated cities, etc.)</a></li>
 </ul>
 </section>
 <section id="visualization-results-of-municipal-mergers-by-prefecture" class="level3">
@@ -4170,14 +4182,15 @@ font-style: inherit;">print</span>(plot)</span>
 </section>
 
  ]]></description>
-  <category>jpcity</category>
+  <category>Official Statistics</category>
+  <category>Visualization</category>
   <category>R</category>
-  <category>ggraph</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html</guid>
   <pubDate>Sat, 25 May 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Let’s Smartly Format Municipal Data in R (Municipal Mergers, Designated-City Data Aggregation, and More)</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html</link>
   <description><![CDATA[ 
 
@@ -4185,7 +4198,7 @@ font-style: inherit;">print</span>(plot)</span>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">my Japanese article</a>.</p>
 <p>This article first explains points to watch out for when analyzing municipal data, and then introduces how to smartly format municipal data in R using the jpcity package.</p>
 <section id="what-should-you-watch-out-for-when-analyzing-municipal-data" class="level2">
 <h2 class="anchored" data-anchor-id="what-should-you-watch-out-for-when-analyzing-municipal-data">What should you watch out for when analyzing municipal data?</h2>
@@ -4692,7 +4705,8 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 <li id="fn5"><p>Joetsu City was newly established on April 29, 1971 through the merger of Takada City and Naoetsu City, and later, on January 1, 2005, 13 towns and villages were merged into Joetsu City.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>jpcity</category>
+  <category>Official Statistics</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/05/lets-smartly-format-municipal-data-in-r.html</guid>
   <pubDate>Fri, 24 May 2024 15:00:00 GMT</pubDate>
@@ -4700,6 +4714,7 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 </item>
 <item>
   <title>Deriving the marginal distribution of a normal distribution whose mean follows a normal distribution</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html</link>
   <description><![CDATA[ 
 
@@ -4707,7 +4722,7 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html">my Japanese article</a>.</p>
 <p>Suppose there is a random variable <img src="https://latex.codecogs.com/png.latex?Y"> that follows a normal distribution with mean <img src="https://latex.codecogs.com/png.latex?%5Ctheta"> and variance <img src="https://latex.codecogs.com/png.latex?%5Ctau%5E2">, and that <img src="https://latex.codecogs.com/png.latex?%5Ctheta"> itself follows a normal distribution with mean <img src="https://latex.codecogs.com/png.latex?%5Cmu"> and variance <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2">.</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign%7D%0AY%20%5Cmid%20%5Ctheta%20%5Csim%20%5Cmathcal%7BN%7D%20(%20%5Ctheta,%20%5Ctau%5E2%20)%20&amp;%5Ciff%0Ap(%20y%20%5Cmid%20%5Ctheta%20)%20=%20%5Cfrac%7B1%7D%7B%5Csqrt%7B2%20%5Cpi%7D%20%5Ctau%7D%0A%5Cexp%20%5Cleft%5B%0A%7B-%5Cfrac%7B1%7D%7B2%7D%7D%20%5Cleft(%0A%5Cfrac%7By%20-%20%5Ctheta%7D%7B%5Ctau%7D%0A%5Cright)%20%5E2%0A%5Cright%5D%20%5C%5C%0A%5Ctheta%20%5Csim%20%5Cmathcal%7BN%7D%20(%5Cmu,%20%5Csigma%5E2)%20&amp;%5Ciff%0Ap(%20%5Ctheta%20)%20=%20%5Cfrac%7B1%7D%7B%5Csqrt%7B2%20%5Cpi%7D%20%5Csigma%7D%0A%5Cexp%20%5Cleft%5B%0A%7B-%5Cfrac%7B1%7D%7B2%7D%7D%20%5Cleft(%0A%5Cfrac%7B%5Ctheta%20-%20%5Cmu%7D%7B%5Csigma%7D%0A%5Cright)%20%5E2%0A%5Cright%5D%0A%5Cend%7Balign%7D%0A"></p>
 <p>In this case, it is known that the marginal distribution of <img src="https://latex.codecogs.com/png.latex?Y"> follows a normal distribution with mean <img src="https://latex.codecogs.com/png.latex?%5Cmu"> and variance <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2%20+%20%5Ctau%5E2">. This article records the derivation of this property as a personal memo (there may actually be a smarter way to derive it).</p>
@@ -4721,13 +4736,13 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 
 
  ]]></description>
-  <category>Statistics</category>
-  <category>Bayes</category>
+  <category>Statistics &amp; Math</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html</guid>
   <pubDate>Fri, 22 Mar 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Be careful with function forms in causal discovery with LiNGAM</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/03/be-careful-with-function-forms-in-lingam.html</link>
   <description><![CDATA[ 
 
@@ -4735,7 +4750,7 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html">my Japanese article</a>.</p>
 <section id="causal-discovery-with-lingam" class="level2">
 <h2 class="anchored" data-anchor-id="causal-discovery-with-lingam">Causal discovery with LiNGAM</h2>
 <p>LiNGAM (Linear Non-Gaussian Acyclic Model) is one of the representative causal discovery methods, and it seems to be increasingly used in practice in recent years, being implemented in commercial software and other tools. As its name suggests, LiNGAM is a method that can reveal causal relationships from data when the functional form is linear and the error terms follow a non-Gaussian (non-normal) distribution.</p>
@@ -5159,15 +5174,15 @@ font-style: inherit;">'dag_lingam_nonlinear_power.mmd'</span>))</span></code></p
 </section>
 
  ]]></description>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
   <category>Python</category>
-  <category>Causal Inference</category>
-  <category>LiNGAM</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/03/be-careful-with-function-forms-in-lingam.html</guid>
   <pubDate>Sat, 09 Mar 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Scraping dynamic sites with rvest (without Selenium)</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/02/scraping-dynamic-sites-with-rvest.html</link>
   <description><![CDATA[ 
 
@@ -5175,7 +5190,7 @@ font-style: inherit;">'dag_lingam_nonlinear_power.mmd'</span>))</span></code></p
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/02/scraping-dynamic-sites-with-rvest.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2024/02/scraping-dynamic-sites-with-rvest.html">my Japanese article</a>.</p>
 <section id="web-scraping-for-dynamic-sites-in-r" class="level2">
 <h2 class="anchored" data-anchor-id="web-scraping-for-dynamic-sites-in-r">Web scraping for dynamic sites in R</h2>
 <p>rvest is a popular package for web scraping in R, bur it could not be used for dynamic sites where the contents changes with the operations on the browser.</p>
@@ -5422,7 +5437,7 @@ font-style: inherit;">""</span>)</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>rvest</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/02/scraping-dynamic-sites-with-rvest.html</guid>
   <pubDate>Wed, 14 Feb 2024 15:00:00 GMT</pubDate>
@@ -5430,6 +5445,7 @@ font-style: inherit;">""</span>)</span></code></pre></div></div>
 </item>
 <item>
   <title>Improve the quality of data preprocessing with R’s dm package</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2024/01/relational-data-models-with-r-s-dm.html</link>
   <description><![CDATA[ 
 
@@ -5437,7 +5453,7 @@ font-style: inherit;">""</span>)</span></code></pre></div></div>
 
 
 
-<p>Note: This article is a machine-translated translation of <a href="https://uchidamizuki.quarto.pub/blog/posts/2024/01/relational-data-models-with-r-s-dm.html">my Japanese article</a> with simple modifications.</p>
+<p>Note: This article is a machine-translated translation of <a href="https://uchidamizuki.com/blog/posts/2024/01/relational-data-models-with-r-s-dm.html">my Japanese article</a> with simple modifications.</p>
 <section id="how-do-we-reduce-errors-in-data-preprocessing" class="level2">
 <h2 class="anchored" data-anchor-id="how-do-we-reduce-errors-in-data-preprocessing">How do we reduce errors in data preprocessing?</h2>
 <p>It is said that 80% of the time required for data analysis is spent on preprocessing. Even though preprocessing determines the quality of subsequent data analysis, the more time spent on pre-processing means the probability of making mistakes is also high.</p>
@@ -6398,7 +6414,7 @@ font-style: inherit;">TRUE</span>))</span></code></pre></div></div>
 <li id="fn7"><p>Following the arrows in the image above, I set foreign keys.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>dm</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2024/01/relational-data-models-with-r-s-dm.html</guid>
   <pubDate>Sat, 27 Jan 2024 15:00:00 GMT</pubDate>
@@ -6406,6 +6422,7 @@ font-style: inherit;">TRUE</span>))</span></code></pre></div></div>
 </item>
 <item>
   <title>Calculating the Area of a Circle Using Numerical Integration in R</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2023/09/circle-area-by-numerical-integration-in-r.html</link>
   <description><![CDATA[ 
 
@@ -6413,7 +6430,7 @@ font-style: inherit;">TRUE</span>))</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/09/circle-area-by-numerical-integration-in-r.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/09/circle-area-by-numerical-integration-in-r.html">my Japanese article</a>.</p>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>I recently learned that the <code>integrate()</code> function in R’s stats package<sup>1</sup> can perform numerical integration of one-dimensional functions. So in this article, referring to <a href="https://mathwords.net/enmensekibun">this article</a>, I tried calculating the area of a circle using integration.</p>
@@ -6721,13 +6738,14 @@ font-style: inherit;">1e6</span>)</span></code></pre></div></div>
 <li id="fn1"><p>The stats package is one of the packages that comes with R by default.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
-  <category>Numerical Integration</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2023/09/circle-area-by-numerical-integration-in-r.html</guid>
   <pubDate>Sat, 09 Sep 2023 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Presented at TokyoR Using Quarto</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2023/09/presented-at-tokyor-using-quarto.html</link>
   <description><![CDATA[ 
 
@@ -6735,7 +6753,7 @@ font-style: inherit;">1e6</span>)</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/09/presented-at-tokyor-using-quarto.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/09/presented-at-tokyor-using-quarto.html">my Japanese article</a>.</p>
 <section id="talk-overview" class="level2">
 <h2 class="anchored" data-anchor-id="talk-overview">Talk Overview</h2>
 <p>At the LT (Lightning Talk) session of the <a href="https://tokyor.connpass.com/event/292545/">108th Tokyo.R Study Meetup (#TokyoR)</a>, I introduced the jpstat package, an R package for using the e-Stat API<sup>1</sup>.</p>
@@ -6831,15 +6849,15 @@ format:
 <li id="fn2"><p>Automatic updates via GitHub Actions didn’t work out, so this time I ran <code>quarto publish gh-pages</code> manually from RStudio’s Terminal.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>e-Stat</category>
-  <category>LT</category>
-  <category>Tokyo.R</category>
+  <category>Talks</category>
+  <category>Official Statistics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2023/09/presented-at-tokyor-using-quarto.html</guid>
   <pubDate>Sat, 02 Sep 2023 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Why is Bayes’ theorem important? A PCR testing example</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2023/04/why-is-bayes-theorem-important.html</link>
   <description><![CDATA[ 
 
@@ -6847,7 +6865,7 @@ format:
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/04/why-is-bayes-theorem-important.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important.html">my Japanese article</a>.</p>
 <section id="what-is-bayes-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-bayes-theorem">What is Bayes’ theorem?</h2>
 <p>In this article, I would like to explain the importance of Bayes’ theorem, one of the most famous theorems in statistics, using the PCR testing that became widespread during the COVID-19 pandemic as an example.</p>
@@ -6924,15 +6942,15 @@ format:
 </section>
 
  ]]></description>
-  <category>Bayes</category>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
-  <category>Statistics</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2023/04/why-is-bayes-theorem-important.html</guid>
   <pubDate>Sat, 29 Apr 2023 15:00:00 GMT</pubDate>
   <media:content url="https://uchidamizuki.com/blog/en/posts/2023/04/why-is-bayes-theorem-important/bayes-theorem.png" medium="image" type="image/png" height="14" width="144"/>
 </item>
 <item>
   <title>Quantifying the Generational ‘Vote-Value Disparity’</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2023/04/quantify-vote-disparity-between-generations.html</link>
   <description><![CDATA[ 
 
@@ -6940,7 +6958,7 @@ format:
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/04/quantify-vote-disparity-between-generations.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations.html">my Japanese article</a>.</p>
 <section id="what-is-the-vote-value-disparity" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-the-vote-value-disparity">What Is the “Vote-Value Disparity”?</h2>
 <p>Since it’s currently election season<sup>1</sup>, I’d like to use open data to quantify the “vote-value disparity,” an issue that often comes up.</p>
@@ -8005,9 +8023,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 <li id="fn11"><p><a href="https://www.stat.go.jp/info/today/114.htm">Seeing Japan’s Future Through the “Population Pyramid”!? — Aging and the “Dankai Generation,” the Declining Birthrate and the “Dankai Junior Generation”</a>↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>Politics</category>
-  <category>e-Stat</category>
-  <category>jpstat</category>
+  <category>Official Statistics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2023/04/quantify-vote-disparity-between-generations.html</guid>
   <pubDate>Sat, 22 Apr 2023 15:00:00 GMT</pubDate>
@@ -8015,6 +8031,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 </item>
 <item>
   <title>I built a web app for Japanese grid square codes (R Shiny &amp; jpgrid)</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2023/02/web-app-for-grid-square-codes-in-japan.html</link>
   <description><![CDATA[ 
 
@@ -8022,7 +8039,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html">my Japanese article</a>.</p>
 <section id="about-this-app" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-app">About this app</h2>
 <p>I built a <a href="https://uchidamizuki.shinyapps.io/jpgrid-app/">web app for working with Japanese grid square (mesh) data</a> using <a href="https://shiny.rstudio.com">R Shiny</a>.</p>
@@ -8247,8 +8264,8 @@ font-style: inherit;">"transparent"</span>)</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>Shiny</category>
-  <category>jpgrid</category>
+  <category>Official Statistics</category>
+  <category>Visualization</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2023/02/web-app-for-grid-square-codes-in-japan.html</guid>
   <pubDate>Wed, 15 Feb 2023 15:00:00 GMT</pubDate>
@@ -8256,6 +8273,7 @@ font-style: inherit;">"transparent"</span>)</span></code></pre></div></div>
 </item>
 <item>
   <title>Create an animation of a population pyramid in R</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html</link>
   <description><![CDATA[ 
 
@@ -8263,7 +8281,7 @@ font-style: inherit;">"transparent"</span>)</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html">my Japanese article</a>.</p>
 <section id="about-this-article" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-article">About this article</h2>
 <p>Referring to the <a href="https://www.ipss.go.jp/site-ad/TopPageData/Pyramid_a.html">population pyramid transition animation</a> published by the National Institute of Population and Social Security Research (IPSS), I tried creating an animation like the one below using ggplot2 in R.</p>
@@ -8963,10 +8981,8 @@ font-style: inherit;">gifski_renderer</span>())</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>ggplot2</category>
-  <category>gganimate</category>
-  <category>e-Stat</category>
-  <category>jpstat</category>
+  <category>Official Statistics</category>
+  <category>Visualization</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html</guid>
   <pubDate>Sat, 31 Dec 2022 15:00:00 GMT</pubDate>
@@ -8974,6 +8990,7 @@ font-style: inherit;">gifski_renderer</span>())</span></code></pre></div></div>
 </item>
 <item>
   <title>Efficiently retrieve Japanese statistical data in R (with the e-Stat API and the jpstat package)</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2022/12/call-e-stat-api-in-r.html</link>
   <description><![CDATA[ 
 
@@ -8981,7 +8998,7 @@ font-style: inherit;">gifski_renderer</span>())</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2022/12/call-e-stat-api-in-r.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2022/12/call-e-stat-api-in-r.html">my Japanese article</a>.</p>
 <section id="about-this-article" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-article">About this article</h2>
 <p>This article is Day 12 of the “<a href="https://qiita.com/advent-calendar/2022/rlang"><strong>R Advent Calendar 2022</strong></a>”.</p>
@@ -9979,8 +9996,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 <li id="fn5"><p>You can also use the <code>select()</code> function to drop all columns for a given item. This is convenient when you want to remove items that aren’t needed for analysis, such as when only the “total” is selected.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>e-Stat</category>
-  <category>jpstat</category>
+  <category>Official Statistics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2022/12/call-e-stat-api-in-r.html</guid>
   <pubDate>Sun, 11 Dec 2022 15:00:00 GMT</pubDate>
@@ -9988,6 +10004,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 </item>
 <item>
   <title>Let’s try using Parquet instead of CSV</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/en/posts/2022/06/use-parquet-instead-of-csv.html</link>
   <description><![CDATA[ 
 
@@ -9995,7 +10012,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 
 
 
-<p>Note: This article is translated from <a href="https://uchidamizuki.quarto.pub/blog/posts/2022/06/use-parquet-instead-of-csv.html">my Japanese article</a>.</p>
+<p>Note: This article is translated from <a href="https://uchidamizuki.com/blog/posts/2022/06/use-parquet-instead-of-csv.html">my Japanese article</a>.</p>
 <p>In this article, I introduce <strong><a href="https://parquet.apache.org">Parquet</a>, a promising alternative to CSV that is also well-suited for big data analysis</strong>.</p>
 <p>Now, <strong>data frames</strong> are one of the most fundamental data structures in data analysis. By using packages for manipulating data frames, such as <strong><a href="https://tibble.tidyverse.org">tibble</a>/<a href="https://dplyr.tidyverse.org">dplyr</a> in R</strong> and <strong><a href="https://pandas.pydata.org">pandas</a> in Python</strong>, we can <strong>carry out data analysis that used to be done with spreadsheet software like Excel even more efficiently</strong>.</p>
 <p>While data analysis tools have become this well-developed, <strong>CSV, which has high compatibility with software like Excel,</strong> is still widely used for storing data. However, CSV is not necessarily a file format well-suited for data analysis. So, let’s compare Parquet, which is increasingly being used <strong>as an alternative to CSV</strong>, with CSV.</p>
@@ -10528,8 +10545,7 @@ font-style: inherit;">'who_longer.parquet'</span>)</span></code></pre></div></di
 </section>
 
  ]]></description>
-  <category>parquet</category>
-  <category>arrow</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <category>Python</category>
   <guid>https://uchidamizuki.com/blog/en/posts/2022/06/use-parquet-instead-of-csv.html</guid>

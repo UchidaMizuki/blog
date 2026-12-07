@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="Julia のコンストラクタと抽象型を使って、コブ・ダグラス型や CES 型など異なる効用関数を同じコードで最大化します。">
 <title>Julia JuMPで効用最大化問題を解いてみた（コンストラクタを使って） – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -64,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -97,9 +99,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Julia JuMPで効用最大化問題を解いてみた（コンストラクタを使って） – UchidaMizuki’s Blog">
+<meta property="og:description" content="Julia のコンストラクタと抽象型を使って、コブ・ダグラス型や CES 型など異なる効用関数を同じコードで最大化します。">
+<meta property="og:image" content="https://uchidamizuki.com/blog/logo.png">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta property="og:image:height" content="67">
+<meta property="og:image:width" content="67">
+<meta name="twitter:title" content="Julia JuMPで効用最大化問題を解いてみた（コンストラクタを使って） – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="Julia のコンストラクタと抽象型を使って、コブ・ダグラス型や CES 型など異なる効用関数を同じコードで最大化します。">
+<meta name="twitter:image" content="https://uchidamizuki.com/blog/logo.png">
+<meta name="twitter:image-height" content="67">
+<meta name="twitter:image-width" content="67">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -123,18 +139,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -144,8 +165,13 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Julia JuMPで効用最大化問題を解いてみた（コンストラクタを使って）</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">JuMP</div>
+                  <div>
+        <div class="description">
+          Julia のコンストラクタと抽象型を使って、コブ・ダグラス型や CES 型など異なる効用関数を同じコードで最大化します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Economics</div>
                 <div class="quarto-category">Julia</div>
               </div>
                   </div>
@@ -154,6 +180,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -169,9 +201,18 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li><a href="#%E3%82%B3%E3%83%96%E3%83%80%E3%82%B0%E3%83%A9%E3%82%B9%E5%9E%8B%E5%8A%B9%E7%94%A8%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85" id="toc-コブダグラス型効用関数の実装" class="nav-link active" data-scroll-target="#コブダグラス型効用関数の実装">コブ・ダグラス型効用関数の実装</a></li>
+  <li><a href="#%E5%8A%B9%E7%94%A8%E6%9C%80%E5%A4%A7%E5%8C%96%E5%95%8F%E9%A1%8C%E3%81%AE%E6%95%B0%E5%80%A4%E7%9A%84%E3%81%AA%E8%A7%A3" id="toc-効用最大化問題の数値的な解" class="nav-link" data-scroll-target="#効用最大化問題の数値的な解">効用最大化問題の数値的な解</a></li>
+  <li><a href="#ces%E5%9E%8B%E5%8A%B9%E7%94%A8%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85" id="toc-ces型効用関数の実装" class="nav-link" data-scroll-target="#ces型効用関数の実装">CES型効用関数の実装</a></li>
+  <li><a href="#%E3%81%BE%E3%81%A8%E3%82%81" id="toc-まとめ" class="nav-link" data-scroll-target="#まとめ">まとめ</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content"><p><a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で，Juliaの数理最適化ライブラリのJuMPを使って効用最大化問題を解く方法を紹介しました．</p>
+<main class="content quarto-banner-title-block" id="quarto-document-content"><p><a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で，Juliaの数理最適化ライブラリのJuMPを使って効用最大化問題を解く方法を紹介しました．</p>
 <p>過去の記事では，簡単な事例紹介としてコブ・ダグラス型効用関数を使った効用最大化問題を解く方法を紹介しましたが， 経済モデルでは，コブ・ダグラス型効用関数以外にも，CES型効用関数などの様々な効用関数が使われます． しかし，過去の記事で用いた実装方法では，効用関数を変更するたびに最適化問題の実装を変更する必要がありました．</p>
 <p>そこで，この記事では，Juliaのコンストラクタを使って， 同一のコードで異なる効用関数に対する効用最大化問題を解く方法を紹介します．</p>
 <section id="コブダグラス型効用関数の実装" class="level2"><h2 class="anchored" data-anchor-id="コブダグラス型効用関数の実装">コブ・ダグラス型効用関数の実装</h2>
@@ -210,7 +251,7 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <pre><code>3.0963389922845703</code></pre>
 </div>
 </div>
-<p>さらに，<a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>と同様にマーシャルの需要関数<code>demand_marshallian()</code>を定義します．</p>
+<p>さらに，<a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>と同様にマーシャルの需要関数<code>demand_marshallian()</code>を定義します．</p>
 <p><code>demand_marshallian()</code>により，コブ・ダグラス型効用関数の効用最大化問題の解析的な解を求めることができます．</p>
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold">
@@ -244,7 +285,7 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 </div>
 </div>
 </section><section id="効用最大化問題の数値的な解" class="level2"><h2 class="anchored" data-anchor-id="効用最大化問題の数値的な解">効用最大化問題の数値的な解</h2>
-<p><a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>のコードを少し変更することで，効用最大化問題を数値的に解くことができます．</p>
+<p><a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>のコードを少し変更することで，効用最大化問題を数値的に解くことができます．</p>
 <p>過去の記事では，コブ・ダグラス型効用関数専用のコードを定義していましたが， 以下の関数<code>demand_marshallian_numerical</code>は，抽象型<code>AbstractEconomicUtility</code>を引数に取ることで， 様々な効用関数に対して同一のコードを使うことができます．</p>
 <div id="12" class="cell" data-execution_count="0">
 <div class="code-copy-outer-scaffold">
@@ -383,7 +424,7 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 </div>
 </div>
 </section><section id="まとめ" class="level2"><h2 class="anchored" data-anchor-id="まとめ">まとめ</h2>
-<p>この記事では，<a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で紹介した効用最大化問題をJuliaのコンストラクタを用いて拡張することで，様々な効用関数に対して同一のコードを使うことができることを示しました．</p>
+<p>この記事では，<a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で紹介した効用最大化問題をJuliaのコンストラクタを用いて拡張することで，様々な効用関数に対して同一のコードを使うことができることを示しました．</p>
 <p>このような仕組みを活用することで効用関数を実装した際に， 自動的に最適化問題の解析的な解と数値的な解の整合性を確認することができ， 効用関数に対するテストを実装するのが容易になることが期待されます<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>．</p>
 
 

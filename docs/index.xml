@@ -9,10 +9,18 @@
 <link>https://uchidamizuki.com/blog/</link>
 <atom:link href="https://uchidamizuki.com/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>R によるデータ分析・統計のノート。日本の公的統計や地域データの扱いが中心です。</description>
+<image>
+<url>https://uchidamizuki.com/blog/logo.png</url>
+<title>UchidaMizuki&#39;s Blog</title>
+<link>https://uchidamizuki.com/blog/</link>
+<height>67</height>
+<width>67</width>
+</image>
 <generator>quarto-1.9.38</generator>
 <lastBuildDate>Tue, 25 Nov 2025 15:00:00 GMT</lastBuildDate>
 <item>
   <title>対数ロジスティック分布を用いて所得の中央値とジニ係数から所得分布を再現する</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html</link>
   <description><![CDATA[ 
 
@@ -510,13 +518,15 @@ font-style: inherit;">ggplotly</span>(plot_income_distribution)</span></code></p
 <li id="fn3"><p><a href="https://ja.wikipedia.org/wiki/%E8%B3%BC%E8%B2%B7%E5%8A%9B%E5%B9%B3%E4%BE%A1%E8%AA%AC#OECD%E7%B5%B1%E8%A8%88%E3%81%AE%E7%9B%B8%E5%AF%BE%E7%9A%84%E7%89%A9%E4%BE%A1%E6%B0%B4%E6%BA%96" class="uri">https://ja.wikipedia.org/wiki/%E8%B3%BC%E8%B2%B7%E5%8A%9B%E5%B9%B3%E4%BE%A1%E8%AA%AC#OECD%E7%B5%B1%E8%A8%88%E3%81%AE%E7%9B%B8%E5%AF%BE%E7%9A%84%E7%89%A9%E4%BE%A1%E6%B0%B4%E6%BA%96</a>↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>Statistics</category>
+  <category>Statistics &amp; Math</category>
+  <category>Economics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2025/11/income-distribution-from-median-and-gini-log-logistic.html</guid>
   <pubDate>Tue, 25 Nov 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Rのadverbial::step_by_step()でデータ処理を導く</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html</link>
   <description><![CDATA[ 
 
@@ -524,7 +534,7 @@ font-style: inherit;">ggplotly</span>(plot_income_distribution)</span></code></p
 
 
 
-<p>Note: この記事は<a href="https://uchidamizuki.quarto.pub/blog/en/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html">英語で書いた記事</a>の日本語訳です．</p>
+<p>Note: この記事は<a href="https://uchidamizuki.com/blog/en/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html">英語で書いた記事</a>の日本語訳です．</p>
 <p>データ処理の知見を効率的に共有するには，適切な関数を実装することが欠かせません．しかし，使いやすさとカスタマイズ性のバランスを取るのは容易ではありません．</p>
 <p>このバランスを取るための一つのアプローチは，データ処理のフローを複数の関数に分割することです．このアプローチを効果的に機能させるには，ユーザーが全体のワークフローを明確に理解している必要があります．</p>
 <p>プログラミングの利点の一つは，これまで人間が正確に理解しておく必要があった暗黙知を明示化できることだと私は考えています．この考え方が，Rの adverbial パッケージにおけるステップバイステップのデータ処理関数の実装のきっかけとなりました．</p>
@@ -930,13 +940,14 @@ font-style: inherit;">end_step</span>()</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>adverbial</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2025/05/guiding-data-processing-with-adverbial-step_by_step-in-r.html</guid>
   <pubDate>Sat, 24 May 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Julia JuMPで効用最大化問題を解いてみた（コンストラクタを使って）</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html</link>
   <description><![CDATA[ 
 
@@ -944,7 +955,7 @@ font-style: inherit;">end_step</span>()</span></code></pre></div></div>
 
 
 
-<p><a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で，Juliaの数理最適化ライブラリのJuMPを使って効用最大化問題を解く方法を紹介しました．</p>
+<p><a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で，Juliaの数理最適化ライブラリのJuMPを使って効用最大化問題を解く方法を紹介しました．</p>
 <p>過去の記事では，簡単な事例紹介としてコブ・ダグラス型効用関数を使った効用最大化問題を解く方法を紹介しましたが， 経済モデルでは，コブ・ダグラス型効用関数以外にも，CES型効用関数などの様々な効用関数が使われます． しかし，過去の記事で用いた実装方法では，効用関数を変更するたびに最適化問題の実装を変更する必要がありました．</p>
 <p>そこで，この記事では，Juliaのコンストラクタを使って， 同一のコードで異なる効用関数に対する効用最大化問題を解く方法を紹介します．</p>
 <section id="コブダグラス型効用関数の実装" class="level2">
@@ -1034,7 +1045,7 @@ font-style: inherit;">5</span>.])</span></code></pre></div></div>
 <pre><code>3.0963389922845703</code></pre>
 </div>
 </div>
-<p>さらに，<a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>と同様にマーシャルの需要関数<code>demand_marshallian()</code>を定義します．</p>
+<p>さらに，<a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>と同様にマーシャルの需要関数<code>demand_marshallian()</code>を定義します．</p>
 <p><code>demand_marshallian()</code>により，コブ・ダグラス型効用関数の効用最大化問題の解析的な解を求めることができます．</p>
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><span class="kw" style="color: #003B4F;
@@ -1103,7 +1114,7 @@ font-style: inherit;">100</span>.</span>
 </section>
 <section id="効用最大化問題の数値的な解" class="level2">
 <h2 class="anchored" data-anchor-id="効用最大化問題の数値的な解">効用最大化問題の数値的な解</h2>
-<p><a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>のコードを少し変更することで，効用最大化問題を数値的に解くことができます．</p>
+<p><a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>のコードを少し変更することで，効用最大化問題を数値的に解くことができます．</p>
 <p>過去の記事では，コブ・ダグラス型効用関数専用のコードを定義していましたが， 以下の関数<code>demand_marshallian_numerical</code>は，抽象型<code>AbstractEconomicUtility</code>を引数に取ることで， 様々な効用関数に対して同一のコードを使うことができます．</p>
 <div id="12" class="cell" data-execution_count="0">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><span class="im" style="color: #00769E;
@@ -1479,7 +1490,7 @@ font-style: inherit;">100</span>.</span>
 </section>
 <section id="まとめ" class="level2">
 <h2 class="anchored" data-anchor-id="まとめ">まとめ</h2>
-<p>この記事では，<a href="https://uchidamizuki.quarto.pub/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で紹介した効用最大化問題をJuliaのコンストラクタを用いて拡張することで，様々な効用関数に対して同一のコードを使うことができることを示しました．</p>
+<p>この記事では，<a href="https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html">過去の記事</a>で紹介した効用最大化問題をJuliaのコンストラクタを用いて拡張することで，様々な効用関数に対して同一のコードを使うことができることを示しました．</p>
 <p>このような仕組みを活用することで効用関数を実装した際に， 自動的に最適化問題の解析的な解と数値的な解の整合性を確認することができ， 効用関数に対するテストを実装するのが容易になることが期待されます<sup>1</sup>．</p>
 
 
@@ -1492,13 +1503,14 @@ font-style: inherit;">100</span>.</span>
 <li id="fn1"><p>ただし，別で検討したレオンチェフ型効用関数ではうまく数値的な解を求めることができませんでした．特殊な効用関数では，数値的な解を求めることが難しい可能性があるため，別途，テストを実装する必要があるかもしれません．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>JuMP</category>
+  <category>Economics</category>
   <category>Julia</category>
   <guid>https://uchidamizuki.com/blog/posts/2025/04/solving-utility-maximisation-problems-with-julia-jump-constructors.html</guid>
   <pubDate>Tue, 29 Apr 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>割合データ（割り算値）から観測ノイズを除去する</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2025/04/removal-of-observation-noise-from-proportion.html</link>
   <description><![CDATA[ 
 
@@ -2019,14 +2031,14 @@ font-style: inherit;">coord_obs_pred</span>()</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>Statistics</category>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
-  <category>Bayes</category>
   <guid>https://uchidamizuki.com/blog/posts/2025/04/removal-of-observation-noise-from-proportion.html</guid>
   <pubDate>Sat, 12 Apr 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Julia JuMPで効用最大化問題を解いてみた（簡易的な事例紹介）</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html</link>
   <description><![CDATA[ 
 
@@ -2353,13 +2365,14 @@ This program contains Ipopt, a library for large-scale nonlinear optimization.
 ↩︎</li>
 </ol>
 </section></div> ]]></description>
-  <category>JuMP</category>
+  <category>Economics</category>
   <category>Julia</category>
   <guid>https://uchidamizuki.com/blog/posts/2025/02/solving-utility-maximisation-problems-with-julia-jump.html</guid>
   <pubDate>Sun, 16 Feb 2025 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>RでExcelファイルを整形する際のTips</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html</link>
   <description><![CDATA[ 
 
@@ -3509,15 +3522,14 @@ font-style: inherit;">10</span>)</span></code></pre></div></div>
 <li id="fn4"><p><a href="https://readxl.tidyverse.org/reference/cell-specification.html">cellranger</a>を使うことで，セルの範囲を詳細に指定することもできます．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>R</category>
-  <category>Excel</category>
-  <category>Tidy Data</category>
   <category>Data Wrangling</category>
+  <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/12/tips-for-tidying-excel-file-with-r.html</guid>
   <pubDate>Sun, 22 Dec 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>R ggraphで全国の市町村合併を可視化する</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html</link>
   <description><![CDATA[ 
 
@@ -3525,7 +3537,7 @@ font-style: inherit;">10</span>)</span></code></pre></div></div>
 
 
 
-<p>昨日，<a href="https://uchidamizuki.quarto.pub/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">こちらの記事</a>でjpcityパッケージを紹介しました． jpcityパッケージでは，内部的に過去の全国の市町村合併（廃置分合）をネットワーク化することで，異なる時点間での市区町村コードの対応付けを行っています．</p>
+<p>昨日，<a href="https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">こちらの記事</a>でjpcityパッケージを紹介しました． jpcityパッケージでは，内部的に過去の全国の市町村合併（廃置分合）をネットワーク化することで，異なる時点間での市区町村コードの対応付けを行っています．</p>
 <p>この記事では，jpcityパッケージが内部で使用する市町村合併ネットワークを以下の方針で可視化しみます．</p>
 <ul>
 <li>1970年4月1日～2024年4月1日にかけての市町村合併や市・町制施行を都道府県ごとに可視化</li>
@@ -3535,7 +3547,7 @@ font-style: inherit;">10</span>)</span></code></pre></div></div>
 <section id="参考記事" class="level3">
 <h3 class="anchored" data-anchor-id="参考記事">参考記事</h3>
 <ul>
-<li><a href="https://uchidamizuki.quarto.pub/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">Rで市区町村データをスマートに整形しよう（市町村合併や政令指定都市の集計処理など）</a></li>
+<li><a href="https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html">Rで市区町村データをスマートに整形しよう（市町村合併や政令指定都市の集計処理など）</a></li>
 </ul>
 </section>
 <section id="都道府県別の市町村合併の可視化結果" class="level3">
@@ -4150,14 +4162,15 @@ font-style: inherit;">print</span>(plot)</span>
 </section>
 
  ]]></description>
-  <category>jpcity</category>
+  <category>Official Statistics</category>
+  <category>Visualization</category>
   <category>R</category>
-  <category>ggraph</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/05/visualizing-municipal-mergers-in-japan-with-r-ggraph.html</guid>
   <pubDate>Sat, 25 May 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Rで市区町村データをスマートに整形しよう（市町村合併や政令指定都市の集計処理など）</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html</link>
   <description><![CDATA[ 
 
@@ -4671,7 +4684,8 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 <li id="fn5"><p>上越市は，1971年4月29日に高田市と直江津市が合併して新設され，その後，2005年1月1日に13町村が上越市に合併されました．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>jpcity</category>
+  <category>Official Statistics</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/05/lets-smartly-format-municipal-data-in-r.html</guid>
   <pubDate>Fri, 24 May 2024 15:00:00 GMT</pubDate>
@@ -4679,6 +4693,7 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 </item>
 <item>
   <title>平均が正規分布に従う正規分布の周辺分布を求める</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html</link>
   <description><![CDATA[ 
 
@@ -4699,13 +4714,13 @@ font-style: inherit;">head</span>()</span></code></pre></div></div>
 
 
  ]]></description>
-  <category>Statistics</category>
-  <category>Bayes</category>
+  <category>Statistics &amp; Math</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/03/normal-distribution-with-mean-following-a-normal-distribution.html</guid>
   <pubDate>Fri, 22 Mar 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>LiNGAMによる因果探索では関数形に注意しよう</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html</link>
   <description><![CDATA[ 
 
@@ -5136,15 +5151,15 @@ font-style: inherit;">'dag_lingam_nonlinear_power.mmd'</span>))</span></code></p
 </section>
 
  ]]></description>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
   <category>Python</category>
-  <category>Causal Inference</category>
-  <category>LiNGAM</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/03/be-careful-with-function-forms-in-lingam.html</guid>
   <pubDate>Sat, 09 Mar 2024 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>rvestで動的サイトをスクレイピングする（Seleniumを使わずに）</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/02/scraping-dynamic-sites-with-rvest.html</link>
   <description><![CDATA[ 
 
@@ -5396,7 +5411,7 @@ font-style: inherit;">""</span>)</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>rvest</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/02/scraping-dynamic-sites-with-rvest.html</guid>
   <pubDate>Wed, 14 Feb 2024 15:00:00 GMT</pubDate>
@@ -5404,6 +5419,7 @@ font-style: inherit;">""</span>)</span></code></pre></div></div>
 </item>
 <item>
   <title>Rのdmパッケージでデータ前処理の質を高めよう</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2024/01/relational-data-models-with-r-s-dm.html</link>
   <description><![CDATA[ 
 
@@ -6367,7 +6383,7 @@ font-style: inherit;">TRUE</span>))</span></code></pre></div></div>
 <li id="fn10"><p>dmでは，各データを”テーブル”と呼びます．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>dm</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2024/01/relational-data-models-with-r-s-dm.html</guid>
   <pubDate>Sat, 27 Jan 2024 15:00:00 GMT</pubDate>
@@ -6375,6 +6391,7 @@ font-style: inherit;">TRUE</span>))</span></code></pre></div></div>
 </item>
 <item>
   <title>Rの数値積分で円の面積を求める</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2023/09/circle-area-by-numerical-integration-in-r.html</link>
   <description><![CDATA[ 
 
@@ -6689,13 +6706,14 @@ font-style: inherit;">1e6</span>)</span></code></pre></div></div>
 <li id="fn1"><p>statsパッケージは，Rにデフォルトで入っているパッケージの一つです．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
-  <category>Numerical Integration</category>
   <guid>https://uchidamizuki.com/blog/posts/2023/09/circle-area-by-numerical-integration-in-r.html</guid>
   <pubDate>Sat, 09 Sep 2023 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Quartoを活用してTokyo.Rで発表しました</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2023/09/presented-at-tokyor-using-quarto.html</link>
   <description><![CDATA[ 
 
@@ -6798,15 +6816,15 @@ format:
 <li id="fn2"><p>GitHub Actionsによる自動更新はうまくいかなったため，今回は，RStudioのTerminalから手動で<code>quarto publish gh-pages</code> を実行しました．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>e-Stat</category>
-  <category>LT</category>
-  <category>Tokyo.R</category>
+  <category>Talks</category>
+  <category>Official Statistics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2023/09/presented-at-tokyor-using-quarto.html</guid>
   <pubDate>Sat, 02 Sep 2023 15:00:00 GMT</pubDate>
 </item>
 <item>
   <title>なぜベイズの定理が重要なのかーPCR検査を例にー</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important.html</link>
   <description><![CDATA[ 
 
@@ -6890,15 +6908,15 @@ format:
 </section>
 
  ]]></description>
-  <category>Bayes</category>
+  <category>Statistics &amp; Math</category>
   <category>R</category>
-  <category>Statistics</category>
   <guid>https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important.html</guid>
   <pubDate>Sat, 29 Apr 2023 15:00:00 GMT</pubDate>
   <media:content url="https://uchidamizuki.com/blog/posts/2023/04/why-is-bayes-theorem-important/bayes-theorem.png" medium="image" type="image/png" height="14" width="144"/>
 </item>
 <item>
   <title>世代間の「1票の格差」を定量化してみる</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations.html</link>
   <description><![CDATA[ 
 
@@ -8269,9 +8287,7 @@ font-style: inherit;">plot =</span> plot_vote_disparity)</span>
 <li id="fn11"><p><a href="https://www.stat.go.jp/info/today/114.htm">「人口ピラミッド」から日本の未来が見えてくる！？～高齢化と「団塊世代」、少子化と「団塊ジュニア」～</a>↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>Politics</category>
-  <category>e-Stat</category>
-  <category>jpstat</category>
+  <category>Official Statistics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2023/04/quantify-vote-disparity-between-generations.html</guid>
   <pubDate>Sat, 22 Apr 2023 15:00:00 GMT</pubDate>
@@ -8279,6 +8295,7 @@ font-style: inherit;">plot =</span> plot_vote_disparity)</span>
 </item>
 <item>
   <title>地域メッシュデータのためのWEBアプリをつくりました（R Shiny&amp;jpgrid）</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html</link>
   <description><![CDATA[ 
 
@@ -8516,8 +8533,8 @@ font-style: inherit;">"transparent"</span>)</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>Shiny</category>
-  <category>jpgrid</category>
+  <category>Official Statistics</category>
+  <category>Visualization</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2023/02/web-app-for-grid-square-codes-in-japan.html</guid>
   <pubDate>Wed, 15 Feb 2023 15:00:00 GMT</pubDate>
@@ -8525,6 +8542,7 @@ font-style: inherit;">"transparent"</span>)</span></code></pre></div></div>
 </item>
 <item>
   <title>Rで人口ピラミッドのアニメーションを作る</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html</link>
   <description><![CDATA[ 
 
@@ -9231,10 +9249,8 @@ font-style: inherit;">gifski_renderer</span>())</span></code></pre></div></div>
 </section>
 
  ]]></description>
-  <category>ggplot2</category>
-  <category>gganimate</category>
-  <category>e-Stat</category>
-  <category>jpstat</category>
+  <category>Official Statistics</category>
+  <category>Visualization</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2023/01/create-an-animation-of-a-population-pyramid-in-r.html</guid>
   <pubDate>Sat, 31 Dec 2022 15:00:00 GMT</pubDate>
@@ -9242,6 +9258,7 @@ font-style: inherit;">gifski_renderer</span>())</span></code></pre></div></div>
 </item>
 <item>
   <title>Rで日本の統計データを効率的に取得しよう（e-Stat APIとjpstatパッケージで）</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2022/12/call-e-stat-api-in-r.html</link>
   <description><![CDATA[ 
 
@@ -10245,8 +10262,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 <li id="fn5"><p><code>select()</code> 関数である項目の列を全て削除することもできます．これは，「総数」のみを選択する場合など，分析に不要な項目を削除する場合に便利です．↩︎</p></li>
 </ol>
 </section></div> ]]></description>
-  <category>e-Stat</category>
-  <category>jpstat</category>
+  <category>Official Statistics</category>
   <category>R</category>
   <guid>https://uchidamizuki.com/blog/posts/2022/12/call-e-stat-api-in-r.html</guid>
   <pubDate>Sun, 11 Dec 2022 15:00:00 GMT</pubDate>
@@ -10254,6 +10270,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 </item>
 <item>
   <title>CSVの代わりにParquetを使ってみよう</title>
+  <dc:creator>Uchida Mizuki</dc:creator>
   <link>https://uchidamizuki.com/blog/posts/2022/06/use-parquet-instead-of-csv.html</link>
   <description><![CDATA[ 
 
@@ -10804,8 +10821,7 @@ font-style: inherit;">'who_longer.parquet'</span>)</span></code></pre></div></di
 </section>
 
  ]]></description>
-  <category>parquet</category>
-  <category>arrow</category>
+  <category>Data Wrangling</category>
   <category>R</category>
   <category>Python</category>
   <guid>https://uchidamizuki.com/blog/posts/2022/06/use-parquet-instead-of-csv.html</guid>

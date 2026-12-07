@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Uchida Mizuki">
+<meta name="description" content="jpstat パッケージを使って、e-Stat API から政府統計のデータを R で効率的に取得・整形する方法を紹介します。">
 <title>Rで日本の統計データを効率的に取得しよう（e-Stat APIとjpstatパッケージで） – UchidaMizuki’s Blog</title>
 <style>
 /* Default styles provided by pandoc.
@@ -64,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script><script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e61d9a7ba1b0f8f5f6b1f1eda71b5b0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -97,9 +99,19 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
-</script><link rel="stylesheet" href="../../../styles.css">
+</script><link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+<link rel="stylesheet" href="../../../styles.css">
+<meta property="og:title" content="Rで日本の統計データを効率的に取得しよう（e-Stat APIとjpstatパッケージで） – UchidaMizuki’s Blog">
+<meta property="og:description" content="jpstat パッケージを使って、e-Stat API から政府統計のデータを R で効率的に取得・整形する方法を紹介します。">
+<meta property="og:image" content="https://github.com/UchidaMizuki/jpstat/blob/main/man/figures/logo.png?raw=true">
+<meta property="og:site_name" content="UchidaMizuki’s Blog">
+<meta name="twitter:title" content="Rで日本の統計データを効率的に取得しよう（e-Stat APIとjpstatパッケージで） – UchidaMizuki’s Blog">
+<meta name="twitter:description" content="jpstat パッケージを使って、e-Stat API から政府統計のデータを R で効率的に取得・整形する方法を紹介します。">
+<meta name="twitter:image" content="https://github.com/UchidaMizuki/jpstat/blob/main/man/figures/logo.png?raw=true">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uchidamizuki.com/blog/posts/2022/12/call-e-stat-api-in-r.html">
 </head>
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
@@ -123,18 +135,23 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img">
+    <a class="nav-link" href="https://social.vivaldi.net/@UchidaMizuki"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/UchidaMizuki"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://soundcloud.com/UchidaMizuki"> 
 <span class="menu-text">SoundCloud</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
 </div> <!-- /navcollapse -->
@@ -144,9 +161,13 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
     </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Rで日本の統計データを効率的に取得しよう（e-Stat APIとjpstatパッケージで）</h1>
-                                <div class="quarto-categories">
-                <div class="quarto-category">e-Stat</div>
-                <div class="quarto-category">jpstat</div>
+                  <div>
+        <div class="description">
+          jpstat パッケージを使って、e-Stat API から政府統計のデータを R で効率的に取得・整形する方法を紹介します。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Official Statistics</div>
                 <div class="quarto-category">R</div>
               </div>
                   </div>
@@ -155,6 +176,12 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   
   <div class="quarto-title-meta">
 
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p><a href="https://uchidamizuki.com">Uchida Mizuki</a> </p>
+            </div>
+    </div>
       
       <div>
       <div class="quarto-title-meta-heading">公開</div>
@@ -170,7 +197,24 @@ gtag('config', 'G-3NGKDDYEYX', { 'anonymize_ip': true});
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">目次</h2>
+   
+  <ul>
+<li><a href="#%E3%81%93%E3%81%AE%E8%A8%98%E4%BA%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" id="toc-この記事について" class="nav-link active" data-scroll-target="#この記事について">この記事について</a></li>
+  <li><a href="#e-stat%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" id="toc-e-statについて" class="nav-link" data-scroll-target="#e-statについて">e-Statについて</a></li>
+  <li>
+<a href="#jpstat%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%81%A7e-stat-api%E3%82%92%E4%BD%BF%E3%81%86" id="toc-jpstatパッケージでe-stat-apiを使う" class="nav-link" data-scroll-target="#jpstatパッケージでe-stat-apiを使う">jpstatパッケージでe-Stat APIを使う</a>
+  <ul class="collapse">
+<li><a href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%971%E3%83%A1%E3%82%BF%E6%83%85%E5%A0%B1%E8%A1%A8%E7%A4%BA%E9%A0%85%E7%9B%AE%E3%82%92%E8%A1%A8%E7%A4%BA%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B" id="toc-ステップ1メタ情報表示項目を表示抽出する" class="nav-link" data-scroll-target="#ステップ1メタ情報表示項目を表示抽出する">ステップ1：メタ情報（表示項目）を表示・抽出する</a></li>
+  <li><a href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%972%E7%B5%B1%E8%A8%88%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%8F%96%E5%BE%97%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B" id="toc-ステップ2統計データを取得ダウンロードする" class="nav-link" data-scroll-target="#ステップ2統計データを取得ダウンロードする">ステップ2：統計データを取得（ダウンロード）する</a></li>
+  <li><a href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%972%CE%B1%E3%83%87%E3%83%BC%E3%82%BF%E5%8F%96%E5%BE%97%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%82%92%E5%90%8C%E6%99%82%E3%81%AB%E8%A1%8C%E3%81%86" id="toc-ステップ2αデータ取得とデータ整形を同時に行う" class="nav-link" data-scroll-target="#ステップ2αデータ取得とデータ整形を同時に行う">ステップ2+α：データ取得とデータ整形を同時に行う</a></li>
+  <li><a href="#%E3%81%8A%E3%81%BE%E3%81%91%E5%8F%96%E5%BE%97%E3%81%97%E3%81%9F%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96" id="toc-おまけ取得したデータのグラフ化" class="nav-link" data-scroll-target="#おまけ取得したデータのグラフ化">おまけ：取得したデータのグラフ化</a></li>
+  </ul>
+</li>
+  <li><a href="#%E3%81%BE%E3%81%A8%E3%82%81" id="toc-まとめ" class="nav-link" data-scroll-target="#まとめ">まとめ</a></li>
+  </ul></nav>
+</div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content"><section id="この記事について" class="level2"><h2 class="anchored" data-anchor-id="この記事について">この記事について</h2>
 <p>この記事は「<a href="https://qiita.com/advent-calendar/2022/rlang"><strong>R Advent Calendar 2022</strong></a>」の12日目の記事です．</p>
