@@ -29,7 +29,6 @@ website:
       - icon: rss
         href: index.xml
         aria-label: RSS
-  google-analytics: "G-3NGKDDYEYX"
 
 format:
   html:
@@ -44,6 +43,11 @@ format:
     include-in-header:
       text: |
         <link rel="me" href="https://social.vivaldi.net/@UchidaMizuki">
+    # Cloudflare Web Analytics (cookieless). The same token goes in the root site
+    # (UchidaMizuki/uchidamizuki.github.io), so the whole domain is one site.
+    include-after-body:
+      text: |
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CLOUDFLARE_TOKEN"}'></script>
 
 editor: visual
 
