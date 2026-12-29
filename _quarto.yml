@@ -47,7 +47,7 @@ format:
     # (UchidaMizuki/uchidamizuki.github.io), so the whole domain is one site.
     include-after-body:
       text: |
-        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CLOUDFLARE_TOKEN"}'></script>
+        <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6e1c72a709b54ecf85b3938ea2152d3c"}'></script><!-- End Cloudflare Web Analytics -->
 
 editor: visual
 
